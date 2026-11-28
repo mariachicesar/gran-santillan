@@ -1,0 +1,114 @@
+import bcrypt from 'bcryptjs';
+import { test, expect } from './fixtures';
+import { query, seedOrder } from './db';
+import type { Page } from '@playwright/test';
+
+test.use({ viewport: { width: 375, height: 812 } });
+
+const EMAIL = 'hermano@gs.mx';
+const PASSWORD = 'agave-azul-2026';
+
+test.beforeAll(async () => {
+  const hash = await bcrypt.hash(PASSWORD, 10);
+  await query(
+    `insert into admin_users (email, name, password_hash) values ($1, 'Hermano', $2) on conflict (email) do nothing`,
+    [EMAIL, hash],
+  );
+});
+
+async function login(page: Page) {
+  await page.goto('/admin/login');
+  await page.getByLabel('Correo').fill(EMAIL);
+  await page.getByLabel('Contraseña').fill(PASSWORD);
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  await expect(page).toHaveURL(/\/admin$/);
+}
+
+test('admin is locked behind login', async ({ page }) => {
+  await page.goto('/admin');
+  await expect(page).toHaveURL(/\/admin\/login/);
+});
+
+test('wrong password is refused', async ({ page }) => {
+  await page.goto('/admin/login');
+  await page.getByLabel('Correo').fill(EMAIL);
+  await page.getByLabel('Contraseña').fill('nope');
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  await expect(page.getByText('Correo o contraseña incorrectos')).toBeVisible();
+});
+
+test('quote → paid → shipped, with WhatsApp handoff to the customer', async ({ page }) => {
+  const o = await seedOrder({ customer_name: 'Cliente Admin', phone: '523312345678' });
+  await login(page);
+  await page.getByRole('link', { name: new RegExp(o.number) }).click();
+  await expect(page.getByRole('heading', { level: 1, name: o.number })).toBeVisible();
+
+  await page.getByLabel('Cantidad blanco-5l').fill('4');
+  await page.getByLabel('Precio unitario blanco-5l').fill('800');
+  await page.getByLabel('Envío').fill('250');
+  await expect(page.getByTestId('quote-total')).toContainText('$3,450.00 MXN');
+  await page.getByRole('button', { name: 'Enviar cotización' }).click();
+  await expect(page.getByTestId('order-status')).toContainText('Cotizado');
+
+  const wa = page.getByRole('link', { name: 'Mandar por WhatsApp' });
+  const href = decodeURIComponent((await wa.getAttribute('href'))!);
+  expect(href).toContain('https://wa.me/523312345678');
+  expect(href).toContain('$3,450.00 MXN');
+  expect(href).toContain('012345678901234567');
+  expect(href).toContain(o.number);
+
+  await page.getByRole('button', { name: 'Marcar pagado' }).click();
+  await expect(page.getByTestId('order-status')).toContainText('Pagado');
+
+  await page.getByRole('button', { name: 'Marcar enviado' }).click();
+  await expect(page.getByText('Escribe la paquetería y la guía')).toBeVisible();
+  await page.getByLabel('Paquetería').fill('Estafeta');
+  await page.getByLabel('Guía').fill('EST-1');
+  await page.getByRole('button', { name: 'Marcar enviado' }).click();
+  await expect(page.getByTestId('order-status')).toContainText('Enviado');
+
+  const [row] = await query<{ status: string; total_centavos: number }>(
+    'select status, total_centavos from orders where id = $1',
+    [o.id],
+  );
+  expect(row).toEqual({ status: 'enviado', total_centavos: 345000 });
+});
+
+test('receipt viewer needs a session', async ({ request, page }) => {
+  const o = await seedOrder({ status: 'comprobante_recibido', total_centavos: 1000, receipt_blob_path: 'receipts/x.png' });
+  const anon = await request.get(`/api/receipts/${o.id}`, { maxRedirects: 0 });
+  expect(anon.status()).toBe(403);
+  await login(page);
+  await page.goto(`/admin/pedidos/${o.id}`);
+  await expect(page.getByRole('link', { name: 'Ver comprobante' })).toHaveAttribute('href', `/api/receipts/${o.id}`);
+});
+
+test('marking a product sold out stops online orders for it', async ({ page, browser, baseURL }) => {
+  await login(page);
+  await page.goto('/admin/productos');
+  await page.getByLabel('Estado de Crema de Taro').selectOption('agotado');
+  await expect(page.getByText('Guardado')).toBeVisible();
+
+  const ctx = await browser.newContext({ locale: 'es-MX' });
+  await ctx.addCookies([{ name: 'gs_age_ok', value: '1', url: baseURL! }]);
+  const shopper = await ctx.newPage();
+  await shopper.goto('/es/productos/crema-de-taro');
+  await expect(shopper.getByText('Agotado — pregúntanos por WhatsApp')).toBeVisible();
+  await expect(shopper.getByRole('button', { name: 'Agregar al pedido' })).toHaveCount(0);
+  await ctx.close();
+
+  await page.getByLabel('Estado de Crema de Taro').selectOption('disponible');
+  await expect(page.getByText('Guardado')).toBeVisible();
+});
+
+test('lead status changes persist', async ({ page }) => {
+  await query(
+    `insert into leads (kind, name, phone, city, state, locale, ip_hash) values ('distribuidor', 'Lead Admin', '523312345678', 'Tepic', 'Nayarit', 'es', 'x')`,
+  );
+  await login(page);
+  await page.goto('/admin/leads');
+  await page.getByLabel('Estado de Lead Admin').selectOption('contactado');
+  await expect(page.getByText('Guardado')).toBeVisible();
+  const [row] = await query<{ status: string }>("select status from leads where name = 'Lead Admin'");
+  expect(row.status).toBe('contactado');
+});

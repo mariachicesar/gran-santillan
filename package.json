@@ -10,15 +10,18 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "create-admin": "tsx --env-file=.env.local scripts/create-admin.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
     "@react-email/components": "^1.0.12",
     "@react-email/render": "^2.3.1",
     "@vercel/blob": "^2.9.0",
+    "bcryptjs": "^3.0.3",
     "botid": "^1.5.13",
     "drizzle-orm": "^0.45.4",
+    "jose": "^6.2.18",
     "next": "16.4.6",
     "next-intl": "^4.16.2",
     "pg": "^8.23.1",
@@ -44,6 +47,7 @@
     "eslint-config-next": "16.4.6",
     "jsdom": "^29.1.1",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^4.1.12"
   }
