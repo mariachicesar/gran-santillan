@@ -1,26 +1,29 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-noche: #14100c;
+  --color-oro: #c9a24a;
+  --color-azul-gs: #1f2a5c;
+  --color-agave: #4f7a6b;
+  --color-crema: #f3e6c8;
+  --color-cempasuchil: #f2b84b;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-noche);
+  color: var(--color-crema);
+  font-family: var(--font-sans);
+}
+
+/* Age gate: someone who answers "No" sees no site content. */
+html[data-age-denied] main,
+html[data-age-denied] header,
+html[data-age-denied] footer {
+  display: none;
 }
