@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { desc } from 'drizzle-orm';
-import { requireAdminPage } from '@/lib/admin/auth';
+import { requireAdmin } from '@/lib/admin/auth';
 import { adminSetLeadStatus } from '@/lib/admin/actions';
 import { getDb } from '@/lib/db/client';
 import { leads } from '@/lib/db/schema';
@@ -22,7 +22,7 @@ export default function AdminLeadsPage() {
 }
 
 async function LeadsList() {
-  await requireAdminPage();
+  await requireAdmin();
   const rows = await (await getDb()).select().from(leads).orderBy(desc(leads.createdAt)).limit(200);
   const fmtDate = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeZone: 'America/Mexico_City' });
   if (!rows.length) return <p className="mt-6 text-crema/60">Todavía no hay solicitudes.</p>;

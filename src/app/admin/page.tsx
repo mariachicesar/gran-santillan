@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { desc, eq } from 'drizzle-orm';
-import { requireAdminPage } from '@/lib/admin/auth';
+import { requireAdmin } from '@/lib/admin/auth';
 import { getDb } from '@/lib/db/client';
 import { orders, type OrderStatus } from '@/lib/db/schema';
 import { formatMXN } from '@/lib/money';
@@ -28,7 +28,7 @@ export default function AdminOrdersPage({ searchParams }: PageProps<'/admin'>) {
 }
 
 async function OrdersList({ searchParams }: { searchParams: PageProps<'/admin'>['searchParams'] }) {
-  await requireAdminPage();
+  await requireAdmin();
   const { estado } = await searchParams;
   const current = TABS.find((t) => t.key === estado)?.key ?? 'todos';
   const db = await getDb();

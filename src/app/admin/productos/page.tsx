@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { requireAdminPage } from '@/lib/admin/auth';
+import { requireAdmin } from '@/lib/admin/auth';
 import { adminSetAvailability } from '@/lib/admin/actions';
 import { getDb } from '@/lib/db/client';
 import { availability } from '@/lib/db/schema';
@@ -28,7 +28,7 @@ export default function AdminProductsPage() {
 }
 
 async function ProductsList() {
-  await requireAdminPage();
+  await requireAdmin();
   const rows = await (await getDb()).select().from(availability);
   const state = Object.fromEntries(rows.map((r) => [r.productId, r.state]));
   return (

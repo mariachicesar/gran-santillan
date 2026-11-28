@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { asc, eq } from 'drizzle-orm';
-import { requireAdminPage } from '@/lib/admin/auth';
+import { requireAdmin } from '@/lib/admin/auth';
 import { getDb } from '@/lib/db/client';
 import { orderEvents } from '@/lib/db/schema';
 import { getOrderById } from '@/lib/orders/service';
@@ -47,7 +47,7 @@ function quoteMessage(o: NonNullable<Awaited<ReturnType<typeof getOrderById>>>) 
 }
 
 async function OrderDetail({ params }: { params: PageProps<'/admin/pedidos/[id]'>['params'] }) {
-  await requireAdminPage();
+  await requireAdmin();
   const { id } = await params;
   const db = await getDb();
   const o = await getOrderById(db, id);

@@ -76,6 +76,20 @@ test('quote → paid → shipped, with WhatsApp handoff to the customer', async 
   expect(row).toEqual({ status: 'enviado', total_centavos: 345000 });
 });
 
+test('an expired session sends the owner back to login instead of an error', async ({ page, context, baseURL }) => {
+  const o = await seedOrder({ status: 'cotizado', total_centavos: 1000, shipping_centavos: 0 });
+  await login(page);
+  await page.goto(`/admin/pedidos/${o.id}`);
+  await expect(page.getByRole('button', { name: 'Marcar pagado' })).toBeVisible();
+  // Simulate the 30-day session running out while the page is open.
+  await context.addCookies([{ name: 'gs_admin', value: 'expired.or.invalid', url: baseURL! }]);
+  await page.getByRole('button', { name: 'Marcar pagado' }).click();
+  await expect(page).toHaveURL(/\/admin\/login/);
+  await expect(page.getByRole('button', { name: 'Entrar' })).toBeVisible();
+  const [row] = await query<{ status: string }>('select status from orders where id = $1', [o.id]);
+  expect(row.status).toBe('cotizado');
+});
+
 test('receipt viewer needs a session', async ({ request, page }) => {
   const o = await seedOrder({ status: 'comprobante_recibido', total_centavos: 1000, receipt_blob_path: 'receipts/x.png' });
   const anon = await request.get(`/api/receipts/${o.id}`, { maxRedirects: 0 });

@@ -7,16 +7,13 @@ export async function getAdmin(): Promise<AdminSession | null> {
   return readSession((await cookies()).get(ADMIN_COOKIE)?.value);
 }
 
-/** For pages: redirects to login. */
-export async function requireAdminPage(): Promise<AdminSession> {
-  const admin = await getAdmin();
-  if (!admin) redirect('/admin/login');
-  return admin;
-}
-
-/** For server actions and route handlers: throws. */
+/**
+ * For admin pages and server actions: an expired or missing session sends the owner to the login
+ * screen (redirect works from actions) instead of surfacing an error page.
+ * Route handlers check getAdmin() themselves and answer 403.
+ */
 export async function requireAdmin(): Promise<AdminSession> {
   const admin = await getAdmin();
-  if (!admin) throw new Error('UNAUTHORIZED');
+  if (!admin) redirect('/admin/login');
   return admin;
 }
