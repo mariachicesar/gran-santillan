@@ -1,0 +1,42 @@
+{
+  "common": {
+    "brand": "El Gran Santillán",
+    "whatsapp": "WhatsApp",
+    "orderCta": "Arma tu pedido",
+    "distributeCta": "Quiero distribuir",
+    "legend": "El abuso en el consumo de este producto es nocivo para la salud.",
+    "origin": "Destilados de agave de Tequila, Jalisco"
+  },
+  "nav": {
+    "story": "Historia",
+    "products": "Productos",
+    "parties": "Fiestas",
+    "wholesale": "Mayoreo",
+    "distributors": "Distribuidores",
+    "contact": "Contacto",
+    "menu": "Menú",
+    "switchLocale": "English"
+  },
+  "home": {
+    "metaTitle": "El Gran Santillán · Hecho por familia. Aprobado por mariachi.",
+    "metaDescription": "Destilados de agave hechos por una familia de Tequila, Jalisco. Pedidos de menudeo y mayoreo con envío a todo México.",
+    "eyebrow": "Tequila, Jalisco · Hecho en familia",
+    "tagline": "Hecho por familia. Aprobado por mariachi.",
+    "intro": "Los hermanos Santillán destilan agave en el corazón de Tequila, y uno de ellos le canta a cada fiesta del pueblo."
+  },
+  "footer": {
+    "address": "Morelos #52, Tequila, Jalisco, 46400",
+    "phone": "+52 374 102 3424",
+    "privacy": "Aviso de privacidad",
+    "terms": "Términos",
+    "shipping": "Envíos a todo México",
+    "rights": "Todos los derechos reservados."
+  },
+  "ageGate": {
+    "title": "¿Eres mayor de 18 años?",
+    "body": "Para entrar debes tener la edad legal para consumir alcohol en México.",
+    "yes": "Sí, soy mayor de edad",
+    "no": "No",
+    "denied": "Gracias por tu honestidad. Vuelve cuando tengas 18 años."
+  }
+}
