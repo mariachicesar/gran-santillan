@@ -23,7 +23,27 @@
     "metaDescription": "Agave spirits made by a family from Tequila, Jalisco. Retail and wholesale orders shipped across Mexico.",
     "eyebrow": "Tequila, Jalisco · Family made",
     "tagline": "Made by family. Approved by mariachi.",
-    "intro": "The Santillán brothers distill agave in the heart of Tequila, and one of them sings at every celebration in town."
+    "intro": "The Santillán brothers distill agave in the heart of Tequila, and one of them sings at every celebration in town.",
+    "taglineLead": "Made by family.",
+    "taglineAccent": "Approved by mariachi.",
+    "storyTitle": "Two brothers, one town and a song",
+    "storyBody": "In Tequila, Jalisco, agave is grown with patience and celebrated with music. The Santillán brothers do both: one tends the fields and the still; the other plays with his mariachi at every celebration in town. What we bottle is what we pour at home.",
+    "storyCta": "Read our story",
+    "featuredTitle": "Straight from the family distillery",
+    "featuredCta": "See all products",
+    "partyEyebrow": "For your party",
+    "partyTitle": "How much do you need for your party?",
+    "partyBody": "Tell us how many guests and how many hours, and we'll suggest how many jugs to order. Weddings, quinceañeras, baptisms and cookouts: we ship anywhere in Mexico.",
+    "partyCta": "Plan your party",
+    "wholesaleTitle": "Wholesale for your business",
+    "wholesaleBody": "Bars, restaurants, shops and event venues: volume pricing and shipping across Mexico.",
+    "wholesaleCta": "See wholesale",
+    "distributorTitle": "Distribute El Gran Santillán",
+    "distributorBody": "We're looking for distributors across Mexico who want to carry an authentic product from Tequila, made by a family from Tequila.",
+    "shippingTitle": "We ship across Mexico",
+    "shippingBody": "Guadalajara, Puerto Vallarta, Tepic, Cancún, Cozumel, Los Cabos, Tijuana, Mexico City, Chiapas… and wherever you are.",
+    "socialTitle": "Follow us on Facebook",
+    "socialBody": "Photos from our celebrations, new products and promotions."
   },
   "footer": {
     "address": "Morelos #52, Tequila, Jalisco, 46400",
@@ -39,5 +59,84 @@
     "yes": "Yes, I'm of legal age",
     "no": "No",
     "denied": "Thanks for your honesty. Come back when you're 18."
+  },
+  "story": {
+    "metaTitle": "Our story · El Gran Santillán",
+    "metaDescription": "The Santillán family: agave from Tequila, Jalisco, and a mariachi brother who sings at every celebration in town.",
+    "title": "Our story",
+    "lead": "We're a family from Tequila, Jalisco. We didn't hire anyone to tell our story: we live it.",
+    "townTitle": "Born in Tequila",
+    "townBody": "We grew up among blue agave fields, in the town that gave Mexico's most famous drink its name. Here we learned that a good spirit can't be rushed.",
+    "fieldTitle": "From field to still",
+    "fieldBody": "We pick mature agave, cook it and distill it in small batches at our distillery on Morelos street. Every jug and every bottle leaves the hands of the family.",
+    "mariachiTitle": "Approved by mariachi",
+    "mariachiBody": "One of the brothers is a mariachi who plays all over Tequila: weddings, serenades, town festivals. He knows what gets poured when the music starts, and nothing leaves the distillery without his approval.",
+    "photoBrothers": "Photo: the Santillán brothers",
+    "photoField": "Photo: agave field in Tequila",
+    "photoMariachi": "Video: the mariachi brother performing in Tequila"
+  },
+  "products": {
+    "metaTitle": "Products · El Gran Santillán",
+    "metaDescription": "Agave spirits, liqueurs and cream liqueurs from Tequila, Jalisco. 5 L jugs, crystal bottles and engraved barrels.",
+    "title": "Our products",
+    "lead": "Prices in Mexican pesos. Wholesale pricing applies per product once you reach the listed quantity.",
+    "line_destilados": "Agave spirits",
+    "line_rosado": "Rosado",
+    "line_licores": "Liqueurs",
+    "line_cremas": "Cream liqueurs",
+    "line_barricas": "Barrels",
+    "cat_tequila": "Tequila",
+    "cat_destilado_de_agave": "Agave spirit",
+    "cat_licor": "Agave liqueur",
+    "cat_crema": "Cream liqueur",
+    "retail": "Price",
+    "wholesaleFrom": "Wholesale from {qty} units: {price} each",
+    "view": "View product",
+    "addToOrder": "Add to order",
+    "back": "All products",
+    "askWhatsapp": "Questions? Ask us on WhatsApp"
+  },
+  "wholesale": {
+    "metaTitle": "Wholesale · El Gran Santillán",
+    "metaDescription": "Wholesale pricing for bars, restaurants, shops and events. Shipping across Mexico from Tequila, Jalisco.",
+    "title": "Wholesale",
+    "lead": "For bars, restaurants, shops, event venues and families buying big.",
+    "howTitle": "How wholesale pricing works",
+    "howBody": "Every product has a retail and a wholesale price. Once you reach the listed quantity of that product (for example, 6 jugs), the price drops automatically in your order.",
+    "step1": "Build your order on the site",
+    "step2": "We send the final quote including shipping",
+    "step3": "You pay by SPEI bank transfer",
+    "step4": "We ship anywhere in Mexico",
+    "invoice": "Need an invoice (factura)? Let us know in your order and we'll sort it out.",
+    "distributorNote": "Want to resell in your region? See our distributor program.",
+    "orderCta": "Build a wholesale order"
+  },
+  "contact": {
+    "metaTitle": "Contact · El Gran Santillán",
+    "metaDescription": "Message us on WhatsApp at +52 374 102 3424 or visit us at Morelos #52, Tequila, Jalisco.",
+    "title": "Contact",
+    "lead": "The fastest way to reach us is WhatsApp.",
+    "whatsappCta": "Message us on WhatsApp",
+    "visitTitle": "Visit us",
+    "hours": "Hours: message us before visiting to confirm.",
+    "map": "Open in Google Maps"
+  },
+  "privacy": {
+    "metaTitle": "Privacy notice · El Gran Santillán",
+    "metaDescription": "How El Gran Santillán handles your personal data.",
+    "title": "Privacy notice"
+  },
+  "terms": {
+    "metaTitle": "Terms · El Gran Santillán",
+    "metaDescription": "Order, payment and shipping terms for El Gran Santillán.",
+    "title": "Terms and conditions"
+  },
+  "photo": {
+    "pending": "Photo coming soon"
+  },
+  "notFound": {
+    "title": "We couldn’t find this page",
+    "body": "The product may no longer be available. Browse our catalog or message us on WhatsApp.",
+    "cta": "See products"
   }
 }

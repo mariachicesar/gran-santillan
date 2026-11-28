@@ -23,7 +23,27 @@
     "metaDescription": "Destilados de agave hechos por una familia de Tequila, Jalisco. Pedidos de menudeo y mayoreo con envío a todo México.",
     "eyebrow": "Tequila, Jalisco · Hecho en familia",
     "tagline": "Hecho por familia. Aprobado por mariachi.",
-    "intro": "Los hermanos Santillán destilan agave en el corazón de Tequila, y uno de ellos le canta a cada fiesta del pueblo."
+    "intro": "Los hermanos Santillán destilan agave en el corazón de Tequila, y uno de ellos le canta a cada fiesta del pueblo.",
+    "taglineLead": "Hecho por familia.",
+    "taglineAccent": "Aprobado por mariachi.",
+    "storyTitle": "Dos hermanos, un pueblo y una canción",
+    "storyBody": "En Tequila, Jalisco, el agave se cultiva con paciencia y se celebra con música. Los hermanos Santillán hacen las dos cosas: uno cuida el campo y el alambique; el otro toca con su mariachi en cada fiesta del pueblo. Lo que embotellamos es lo que servimos en casa.",
+    "storyCta": "Conoce nuestra historia",
+    "featuredTitle": "Directo de la destilería familiar",
+    "featuredCta": "Ver todos los productos",
+    "partyEyebrow": "Para tu fiesta",
+    "partyTitle": "¿Cuánto necesitas para tu fiesta?",
+    "partyBody": "Dinos cuántos invitados y cuántas horas, y te sugerimos cuántas garrafas pedir. Bodas, XV años, bautizos y carnes asadas: lo llevamos a todo México.",
+    "partyCta": "Calcula tu fiesta",
+    "wholesaleTitle": "Mayoreo para tu negocio",
+    "wholesaleBody": "Bares, restaurantes, tiendas y salones: precio de mayoreo por volumen y envío a todo México.",
+    "wholesaleCta": "Ver mayoreo",
+    "distributorTitle": "Distribuye El Gran Santillán",
+    "distributorBody": "Buscamos distribuidores en todo México que quieran llevar un producto auténtico de Tequila, hecho por una familia de Tequila.",
+    "shippingTitle": "Enviamos a todo México",
+    "shippingBody": "Guadalajara, Puerto Vallarta, Tepic, Cancún, Cozumel, Los Cabos, Tijuana, Ciudad de México, Chiapas… y donde estés.",
+    "socialTitle": "Síguenos en Facebook",
+    "socialBody": "Fotos de nuestras fiestas, nuevos productos y promociones."
   },
   "footer": {
     "address": "Morelos #52, Tequila, Jalisco, 46400",
@@ -39,5 +59,84 @@
     "yes": "Sí, soy mayor de edad",
     "no": "No",
     "denied": "Gracias por tu honestidad. Vuelve cuando tengas 18 años."
+  },
+  "story": {
+    "metaTitle": "Nuestra historia · El Gran Santillán",
+    "metaDescription": "La familia Santillán: agave de Tequila, Jalisco, y un hermano mariachi que le canta a cada fiesta del pueblo.",
+    "title": "Nuestra historia",
+    "lead": "Somos una familia de Tequila, Jalisco. No contratamos a nadie para contar nuestra historia: la vivimos.",
+    "townTitle": "Nacidos en Tequila",
+    "townBody": "Crecimos entre campos de agave azul, en el pueblo que le dio su nombre a la bebida más famosa de México. Aquí aprendimos que el buen destilado no se apura.",
+    "fieldTitle": "Del campo al alambique",
+    "fieldBody": "Seleccionamos el agave maduro, lo cocemos y lo destilamos en pequeños lotes en nuestra destilería de la calle Morelos. Cada garrafa y cada botella sale de manos de la familia.",
+    "mariachiTitle": "Aprobado por mariachi",
+    "mariachiBody": "Uno de los hermanos es mariachi y toca en todo Tequila: bodas, serenatas, fiestas patronales. Él sabe lo que se sirve cuando suena la música, y nada sale de la destilería sin su aprobación.",
+    "photoBrothers": "Foto: los hermanos Santillán",
+    "photoField": "Foto: campo de agave en Tequila",
+    "photoMariachi": "Video: el hermano mariachi tocando en Tequila"
+  },
+  "products": {
+    "metaTitle": "Productos · El Gran Santillán",
+    "metaDescription": "Destilados de agave, licores y cremas de Tequila, Jalisco. Garrafas de 5 L, botellas de cristal y barricas grabadas.",
+    "title": "Nuestros productos",
+    "lead": "Precios en pesos mexicanos. El precio de mayoreo aplica por producto al llegar a la cantidad indicada.",
+    "line_destilados": "Destilados de agave",
+    "line_rosado": "Rosado",
+    "line_licores": "Licores",
+    "line_cremas": "Cremas",
+    "line_barricas": "Barricas",
+    "cat_tequila": "Tequila",
+    "cat_destilado_de_agave": "Destilado de agave",
+    "cat_licor": "Licor de agave",
+    "cat_crema": "Crema de licor",
+    "retail": "Precio",
+    "wholesaleFrom": "Mayoreo desde {qty} piezas: {price} c/u",
+    "view": "Ver producto",
+    "addToOrder": "Agregar al pedido",
+    "back": "Todos los productos",
+    "askWhatsapp": "¿Dudas? Pregúntanos por WhatsApp"
+  },
+  "wholesale": {
+    "metaTitle": "Mayoreo · El Gran Santillán",
+    "metaDescription": "Precios de mayoreo para bares, restaurantes, tiendas y eventos. Envíos a todo México desde Tequila, Jalisco.",
+    "title": "Mayoreo",
+    "lead": "Para bares, restaurantes, tiendas, salones de eventos y familias que compran en grande.",
+    "howTitle": "Cómo funciona el precio de mayoreo",
+    "howBody": "Cada producto tiene un precio de menudeo y uno de mayoreo. Al llegar a la cantidad indicada de ese producto (por ejemplo, 6 garrafas), el precio baja automáticamente en tu pedido.",
+    "step1": "Arma tu pedido en la página",
+    "step2": "Te enviamos la cotización final con envío",
+    "step3": "Pagas por transferencia SPEI",
+    "step4": "Enviamos a cualquier parte de México",
+    "invoice": "¿Necesitas factura? Indícalo en tu pedido y lo vemos contigo.",
+    "distributorNote": "¿Quieres revender en tu región? Conoce el programa de distribuidores.",
+    "orderCta": "Armar pedido de mayoreo"
+  },
+  "contact": {
+    "metaTitle": "Contacto · El Gran Santillán",
+    "metaDescription": "Escríbenos por WhatsApp al +52 374 102 3424 o visítanos en Morelos #52, Tequila, Jalisco.",
+    "title": "Contacto",
+    "lead": "La forma más rápida de hablar con nosotros es por WhatsApp.",
+    "whatsappCta": "Escríbenos por WhatsApp",
+    "visitTitle": "Visítanos",
+    "hours": "Horario: escríbenos antes de venir para confirmar.",
+    "map": "Ver en Google Maps"
+  },
+  "privacy": {
+    "metaTitle": "Aviso de privacidad · El Gran Santillán",
+    "metaDescription": "Cómo El Gran Santillán trata tus datos personales.",
+    "title": "Aviso de privacidad"
+  },
+  "terms": {
+    "metaTitle": "Términos · El Gran Santillán",
+    "metaDescription": "Condiciones de pedidos, pagos y envíos de El Gran Santillán.",
+    "title": "Términos y condiciones"
+  },
+  "photo": {
+    "pending": "Foto pendiente"
+  },
+  "notFound": {
+    "title": "No encontramos esta página",
+    "body": "Puede que el producto ya no esté disponible. Revisa nuestro catálogo o escríbenos por WhatsApp.",
+    "cta": "Ver productos"
   }
 }
