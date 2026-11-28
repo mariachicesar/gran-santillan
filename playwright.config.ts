@@ -9,7 +9,7 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${PORT}` },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: `npm run build && npx next start -p ${PORT}`,
+    command: `npm run build && node e2e/serve.mjs ${PORT}`,
     url: `http://localhost:${PORT}/es`,
     reuseExistingServer: !process.env.CI,
     timeout: 300_000,

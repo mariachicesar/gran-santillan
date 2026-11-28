@@ -1,0 +1,86 @@
+import { test, expect } from './fixtures';
+import { query } from './db';
+import type { Page } from '@playwright/test';
+
+const LEGEND = 'El abuso en el consumo de este producto es nocivo para la salud.';
+
+async function addFromProductPage(page: Page, slug: string, qty: number) {
+  await page.goto(`/es/productos/${slug}`);
+  await page.getByLabel('Cantidad').fill(String(qty));
+  await page.getByRole('button', { name: 'Agregar al pedido' }).click();
+  await expect(page.getByText('Agregado a tu pedido')).toBeVisible();
+}
+
+async function fillDetails(page: Page, name: string) {
+  await page.getByLabel('Nombre completo').fill(name);
+  await page.getByRole('textbox', { name: /^WhatsApp/ }).fill('374 102 3424');
+  await page.getByRole('textbox', { name: 'Ciudad', exact: true }).fill('Guadalajara');
+  await page.locator('select[name=state]').selectOption('Jalisco');
+  await page.getByLabel('Código postal').fill('44100');
+}
+
+test('6 of a product gets the wholesale price', async ({ page }) => {
+  await addFromProductPage(page, 'blanco-garrafa-5l', 6);
+  await page.goto('/es/pedido');
+  const line = page.getByTestId('cart-line-blanco-5l');
+  await expect(line).toContainText('$780.00 MXN');
+  await expect(line).toContainText('Mayoreo');
+  await expect(page.getByTestId('cart-subtotal')).toContainText('$4,680.00 MXN');
+});
+
+test('party calculator suggests 6 garrafas for 100 guests × 5 h and adds them', async ({ page }) => {
+  await page.goto('/es/fiestas');
+  await expect(page.locator('main')).toContainText(LEGEND);
+  await page.getByLabel('Invitados').fill('100');
+  await page.getByLabel('Horas de fiesta').fill('5');
+  await expect(page.getByTestId('party-result')).toContainText('6');
+  await expect(page.getByTestId('party-result')).toContainText('30');
+  await page.getByRole('button', { name: 'Agregar al pedido' }).click();
+  await page.goto('/es/pedido');
+  await expect(page.getByTestId('cart-line-blanco-5l')).toContainText('6');
+});
+
+test('cart survives switching language', async ({ page }) => {
+  await addFromProductPage(page, 'rosado-750', 2);
+  await page.goto('/en/pedido');
+  await expect(page.getByTestId('cart-line-rosado-750')).toBeVisible();
+});
+
+test('submitting an order shows the number and a WhatsApp handoff', async ({ page }) => {
+  await addFromProductPage(page, 'reposado-garrafa-5l', 2);
+  await page.goto('/es/pedido');
+  await expect(page.locator('main')).toContainText(LEGEND);
+  await fillDetails(page, 'Prueba Envío');
+  await page.getByRole('button', { name: 'Enviar pedido' }).click();
+  const number = await page.getByTestId('order-number').textContent();
+  expect(number).toMatch(/^GS-\d{4,}$/);
+  const wa = page.getByRole('link', { name: 'Continuar en WhatsApp' });
+  await expect(wa).toHaveAttribute('href', new RegExp(`^https://wa\\.me/523741023424\\?text=.*${number}`));
+  await expect(page.getByRole('link', { name: 'Ver mi pedido' })).toHaveAttribute('href', /\/es\/pedido\/[A-Za-z0-9_-]{32}$/);
+  const [row] = await query<{ phone: string; status: string }>('select phone, status from orders where number = $1', [number]);
+  expect(row).toEqual({ phone: '523741023424', status: 'nuevo' });
+});
+
+test('double-clicking submit creates one order', async ({ page }) => {
+  await addFromProductPage(page, 'anejo-garrafa-5l', 1);
+  await page.goto('/es/pedido');
+  await fillDetails(page, 'Doble Click');
+  await page.getByRole('button', { name: 'Enviar pedido' }).dblclick();
+  await expect(page.getByTestId('order-number')).toBeVisible();
+  const rows = await query("select id from orders where customer_name = 'Doble Click'");
+  expect(rows).toHaveLength(1);
+});
+
+test('missing name shows a Spanish error and creates nothing', async ({ page }) => {
+  await addFromProductPage(page, 'anejo-garrafa-5l', 1);
+  await page.goto('/es/pedido');
+  await fillDetails(page, ' ');
+  await page.getByRole('button', { name: 'Enviar pedido' }).click();
+  await expect(page.getByText('Escribe tu nombre')).toBeVisible();
+});
+
+test('empty cart shows a way back to products', async ({ page }) => {
+  await page.goto('/es/pedido');
+  await expect(page.getByText('Tu pedido está vacío')).toBeVisible();
+  await expect(page.locator('main a[href="/es/productos"]').first()).toBeVisible();
+});

@@ -3,6 +3,7 @@ import { Link } from '@/i18n/navigation';
 import { Logo } from '@/components/brand/Logo';
 import { Wordmark } from '@/components/brand/Wordmark';
 import { LocaleToggle } from './LocaleToggle';
+import { CartCount } from '@/components/order/CartCount';
 
 export const NAV = [
   { href: '/historia', key: 'story' },
@@ -33,6 +34,7 @@ export async function Header() {
           <LocaleToggle />
           <Link href="/pedido" className="rounded bg-oro px-4 py-2 text-noche hover:bg-crema transition-colors">
             {tc('orderCta')}
+            <CartCount />
           </Link>
         </nav>
 
@@ -51,6 +53,7 @@ export async function Header() {
             ))}
             <Link href="/pedido" className="mt-1 rounded bg-oro px-2 py-2 text-center font-semibold text-noche">
               {tc('orderCta')}
+              <CartCount />
             </Link>
             <LocaleToggle className="px-2 py-2" />
           </nav>
