@@ -1,4 +1,6 @@
 import bcrypt from 'bcryptjs';
+import { mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
 import { test, expect } from './fixtures';
 import { query, seedOrder } from './db';
 import type { Page } from '@playwright/test';
@@ -81,6 +83,18 @@ test('receipt viewer needs a session', async ({ request, page }) => {
   await login(page);
   await page.goto(`/admin/pedidos/${o.id}`);
   await expect(page.getByRole('link', { name: 'Ver comprobante' })).toHaveAttribute('href', `/api/receipts/${o.id}`);
+});
+
+test('receipts are served sandboxed so a malicious file cannot run as the site', async ({ page }) => {
+  const file = `receipts/e2e-${Date.now()}.png`;
+  await mkdir(path.resolve('.receipts/receipts'), { recursive: true });
+  await writeFile(path.resolve('.receipts', file), Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  const o = await seedOrder({ status: 'comprobante_recibido', total_centavos: 1000, receipt_blob_path: file });
+  await login(page);
+  const res = await page.request.get(`/api/receipts/${o.id}`);
+  expect(res.status()).toBe(200);
+  expect(res.headers()['x-content-type-options']).toBe('nosniff');
+  expect(res.headers()['content-security-policy']).toContain('sandbox');
 });
 
 test('marking a product sold out stops online orders for it', async ({ page, browser, baseURL }) => {

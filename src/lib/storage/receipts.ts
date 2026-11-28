@@ -15,15 +15,16 @@ const EXT: Record<string, string> = {
 const LOCAL_DIR = path.join(process.cwd(), '.receipts');
 const hasBlobToken = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 
-export async function storeReceipt(orderNumber: string, file: File): Promise<string> {
-  const pathname = `receipts/${orderNumber}-${Date.now()}.${EXT[file.type] ?? 'bin'}`;
+/** `contentType` is the sniffed type (see sniffReceiptType), not what the browser claimed. */
+export async function storeReceipt(orderNumber: string, bytes: Uint8Array, contentType: string): Promise<string> {
+  const pathname = `receipts/${orderNumber}-${Date.now()}.${EXT[contentType] ?? 'bin'}`;
   if (hasBlobToken()) {
     const { put } = await import('@vercel/blob');
-    const blob = await put(pathname, file, { access: 'private', contentType: file.type, addRandomSuffix: true });
+    const blob = await put(pathname, Buffer.from(bytes), { access: 'private', contentType, addRandomSuffix: true });
     return blob.pathname;
   }
   await mkdir(path.join(LOCAL_DIR, 'receipts'), { recursive: true });
-  await writeFile(path.join(LOCAL_DIR, pathname), Buffer.from(await file.arrayBuffer()));
+  await writeFile(path.join(LOCAL_DIR, pathname), bytes);
   return pathname;
 }
 

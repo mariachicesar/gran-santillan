@@ -36,7 +36,12 @@ export function ReceiptUpload({ token }: { token: string }) {
     const check = validateReceipt(file);
     if (!check.ok) return { ok: false, error: check.reason };
     formData.set('receipt', file);
-    const res = await uploadReceipt(token, prev, formData);
+    let res: UploadReceiptResult;
+    try {
+      res = await uploadReceipt(token, prev, formData);
+    } catch {
+      return { ok: false, error: 'GENERIC' };
+    }
     if (res.ok) {
       track('receipt_uploaded');
       router.refresh();

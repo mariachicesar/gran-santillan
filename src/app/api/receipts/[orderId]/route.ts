@@ -16,6 +16,9 @@ export async function GET(_req: Request, ctx: RouteContext<'/api/receipts/[order
     headers: {
       'Content-Type': file.contentType,
       'Cache-Control': 'private, no-store',
+      // Uploaded by customers: never let the browser reinterpret it or run it as this site.
+      'X-Content-Type-Options': 'nosniff',
+      'Content-Security-Policy': "sandbox; default-src 'none'; img-src 'self'; style-src 'unsafe-inline'",
       'Content-Disposition': `inline; filename="${order.number}-comprobante"`,
     },
   });

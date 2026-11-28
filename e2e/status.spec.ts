@@ -53,6 +53,29 @@ test('oversized PDF is refused with a clear message and nothing changes', async 
   expect(row.status).toBe('cotizado');
 });
 
+test('a HEIC photo whose browser type is blank is accepted', async ({ page }) => {
+  const o = await seedOrder({ status: 'cotizado', shipping_centavos: 0, total_centavos: 468000 });
+  await page.goto(`/es/pedido/${o.token}`);
+  const heic = Buffer.concat([Buffer.from([0, 0, 0, 0x18]), Buffer.from('ftypheic'), Buffer.alloc(64, 7)]);
+  await page.getByLabel('Comprobante de pago').setInputFiles({ name: 'IMG_2041.HEIC', mimeType: '', buffer: heic });
+  await page.getByRole('button', { name: 'Enviar comprobante' }).click();
+  await expect(page.getByText('Recibimos tu comprobante')).toBeVisible();
+});
+
+test('a web page disguised as a PNG is refused', async ({ page }) => {
+  const o = await seedOrder({ status: 'cotizado', shipping_centavos: 0, total_centavos: 468000 });
+  await page.goto(`/es/pedido/${o.token}`);
+  await page.getByLabel('Comprobante de pago').setInputFiles({
+    name: 'recibo.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from('<html><script>alert(1)</script></html>'),
+  });
+  await page.getByRole('button', { name: 'Enviar comprobante' }).click();
+  await expect(page.getByText('Sube una foto (JPG, PNG, HEIC) o un PDF.')).toBeVisible();
+  const [row] = await query<{ status: string }>('select status from orders where id = $1', [o.id]);
+  expect(row.status).toBe('cotizado');
+});
+
 test('shipped order shows carrier and tracking', async ({ page }) => {
   const o = await seedOrder({ status: 'enviado', total_centavos: 493000, carrier: 'Estafeta', tracking_number: 'EST-778899' });
   await page.goto(`/es/pedido/${o.token}`);
