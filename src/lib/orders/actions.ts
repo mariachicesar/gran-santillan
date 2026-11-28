@@ -12,7 +12,7 @@ import { clientIpHash, isBot } from '@/lib/security/request';
 import { getProductById } from '@/lib/catalog/products';
 import { whatsappUrl } from '@/lib/whatsapp';
 import { createOrder, getOrderById, OrderError } from './service';
-import { fieldErrors, orderFormSchema } from './validation';
+import { fieldErrors, orderFormSchema, type OrderForm } from './validation';
 
 export type SubmitOrderResult =
   | { ok: true; number: string; statusUrl: string; whatsappUrl: string }
@@ -47,6 +47,12 @@ async function submitOrder(_prev: SubmitOrderResult | null, formData: FormData):
 
   try {
     const db = await getDb();
+    // A retry of an order we already created: answer with it, even if stock changed since.
+    const [existing] = await db
+      .select({ number: orders.number, token: orders.token })
+      .from(orders)
+      .where(eq(orders.idempotencyKey, f.idempotencyKey));
+    if (existing) return await success(f, existing.number, existing.token);
     const unavailable = await getUnavailable(db);
     if (f.items.some((i) => !getProductById(i.productId) || unavailable[i.productId])) {
       return { ok: false, errors: { form: 'unavailable' } };
@@ -62,30 +68,34 @@ async function submitOrder(_prev: SubmitOrderResult | null, formData: FormData):
       }
     }
 
-    const t = await getTranslations({ locale: f.locale, namespace: 'order' });
-    const lines = f.items
-      .map((i) => {
-        const p = getProductById(i.productId)!;
-        return `• ${i.qty} × ${p.name[f.locale]} (${p.presentation[f.locale]})`;
-      })
-      .join('\n');
-    const text = [
-      t('waIntro', { number: order.number }),
-      lines,
-      t('waOutro', { name: f.customerName, city: f.city, state: f.state }),
-    ].join('\n');
-
-    return {
-      ok: true,
-      number: order.number,
-      statusUrl: statusUrl({ locale: f.locale, token: order.token }).replace(/^https?:\/\/[^/]+/, ''),
-      whatsappUrl: whatsappUrl(text),
-    };
+    return await success(f, order.number, order.token);
   } catch (err) {
     if (err instanceof OrderError && err.code === 'INVALID_PHONE') return { ok: false, errors: { phone: 'phone' } };
     console.error('[submitOrder]', err);
     return { ok: false, errors: { form: 'generic' } };
   }
+}
+
+async function success(f: OrderForm, number: string, token: string): Promise<SubmitOrderResult> {
+  const t = await getTranslations({ locale: f.locale, namespace: 'order' });
+  const lines = f.items
+    .map((i) => {
+      const p = getProductById(i.productId);
+      return p ? `• ${i.qty} × ${p.name[f.locale]} (${p.presentation[f.locale]})` : `• ${i.qty} × ${i.productId}`;
+    })
+    .join('\n');
+  const text = [
+    t('waIntro', { number }),
+    lines,
+    t('waOutro', { name: f.customerName, city: f.city, state: f.state }),
+  ].join('\n');
+
+  return {
+    ok: true,
+    number,
+    statusUrl: statusUrl({ locale: f.locale, token }).replace(/^https?:\/\/[^/]+/, ''),
+    whatsappUrl: whatsappUrl(text),
+  };
 }
 
 /** Separate entry so the rate limit runs before any work, but never blocks a retried (idempotent) submit. */

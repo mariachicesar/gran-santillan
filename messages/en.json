@@ -196,7 +196,8 @@
     "continueWhatsapp": "Continue on WhatsApp",
     "viewStatus": "View my order",
     "waIntro": "Hi, I just placed order {number} on the website:",
-    "waOutro": "My name is {name}, shipping to {city}, {state}."
+    "waOutro": "My name is {name}, shipping to {city}, {state}.",
+    "err_network": "The connection dropped. Check your signal and tap \"Send order\" again: it won't be duplicated."
   },
   "party": {
     "metaTitle": "Parties · Plan your order · El Gran Santillán",
@@ -303,5 +304,10 @@
     "more": "Privacy notice",
     "accept": "Accept all",
     "essential": "Only necessary"
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "body": "Your order is safe. Try again or message us on WhatsApp.",
+    "retry": "Try again"
   }
 }

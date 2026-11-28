@@ -71,6 +71,49 @@ test('double-clicking submit creates one order', async ({ page }) => {
   expect(rows).toHaveLength(1);
 });
 
+test('a lost response then a retry creates one order', async ({ page }) => {
+  await addFromProductPage(page, 'anejo-garrafa-5l', 1);
+  await page.goto('/es/pedido');
+  await fillDetails(page, 'Respuesta Perdida');
+  let first = true;
+  await page.route('**/es/pedido', async (route) => {
+    if (route.request().method() === 'POST' && first) {
+      first = false;
+      await route.fetch(); // the server creates the order…
+      await route.abort('connectionreset'); // …but the phone never hears back
+      return;
+    }
+    await route.continue();
+  });
+  await page.getByRole('button', { name: 'Enviar pedido' }).click();
+  await expect(page.getByText('Se perdió la conexión')).toBeVisible();
+  await page.getByRole('button', { name: 'Enviar pedido' }).click();
+  await expect(page.getByTestId('order-number')).toBeVisible();
+  expect(await query("select id from orders where customer_name = 'Respuesta Perdida'")).toHaveLength(1);
+});
+
+test('a lost response, a reload and a resubmit still create one order', async ({ page }) => {
+  await addFromProductPage(page, 'anejo-garrafa-5l', 2);
+  await page.goto('/es/pedido');
+  await fillDetails(page, 'Recarga Tras Error');
+  await page.route('**/es/pedido', async (route) => {
+    if (route.request().method() === 'POST') {
+      await route.fetch();
+      await route.abort('connectionreset');
+      return;
+    }
+    await route.continue();
+  });
+  await page.getByRole('button', { name: 'Enviar pedido' }).click();
+  await expect(page.getByText('Se perdió la conexión')).toBeVisible();
+  await page.unroute('**/es/pedido');
+  await page.reload();
+  await fillDetails(page, 'Recarga Tras Error');
+  await page.getByRole('button', { name: 'Enviar pedido' }).click();
+  await expect(page.getByTestId('order-number')).toBeVisible();
+  expect(await query("select id from orders where customer_name = 'Recarga Tras Error'")).toHaveLength(1);
+});
+
 test('missing name shows a Spanish error and creates nothing', async ({ page }) => {
   await addFromProductPage(page, 'anejo-garrafa-5l', 1);
   await page.goto('/es/pedido');

@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useEffect } from 'react';
+import { startTransition, useActionState, useEffect } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { MX_STATES } from '@/lib/mx-states';
 import { submitLead, type SubmitLeadResult } from '@/lib/leads/actions';
@@ -14,7 +14,13 @@ const labelCls = 'flex flex-col gap-1 text-sm text-crema/80';
 export function LeadForm({ kind }: { kind: 'distribuidor' | 'mayoreo' }) {
   const t = useTranslations('lead');
   const locale = useLocale();
-  const [state, action, pending] = useActionState<SubmitLeadResult | null, FormData>(submitLead, null);
+  const [state, action, pending] = useActionState<SubmitLeadResult | null, FormData>(async (prev, formData) => {
+    try {
+      return await submitLead(prev, formData);
+    } catch {
+      return { ok: false, errors: { form: 'generic' } };
+    }
+  }, null);
   const done = state?.ok ? state : null;
 
   useEffect(() => {
@@ -46,7 +52,16 @@ export function LeadForm({ kind }: { kind: 'distribuidor' | 'mayoreo' }) {
     ) : null;
 
   return (
-    <form action={action} noValidate className="flex flex-col gap-4">
+    <form
+      // Submitted by hand (not via the action prop) so React never clears what was typed after an error.
+      onSubmit={(e) => {
+        e.preventDefault();
+        const formData = new FormData(e.currentTarget);
+        startTransition(() => action(formData));
+      }}
+      noValidate
+      className="flex flex-col gap-4"
+    >
       <input type="hidden" name="kind" value={kind} />
       <input type="hidden" name="locale" value={locale} />
       <div className="grid gap-4 sm:grid-cols-2">

@@ -196,7 +196,8 @@
     "continueWhatsapp": "Continuar en WhatsApp",
     "viewStatus": "Ver mi pedido",
     "waIntro": "Hola, acabo de hacer el pedido {number} en la página:",
-    "waOutro": "Mi nombre es {name}, envío a {city}, {state}."
+    "waOutro": "Mi nombre es {name}, envío a {city}, {state}.",
+    "err_network": "Se perdió la conexión. Revisa tu señal y vuelve a tocar \"Enviar pedido\": no se duplicará."
   },
   "party": {
     "metaTitle": "Fiestas · Calcula tu pedido · El Gran Santillán",
@@ -303,5 +304,10 @@
     "more": "Aviso de privacidad",
     "accept": "Aceptar todas",
     "essential": "Solo necesarias"
+  },
+  "errorPage": {
+    "title": "Algo salió mal",
+    "body": "Tu pedido no se perdió. Intenta de nuevo o escríbenos por WhatsApp.",
+    "retry": "Intentar de nuevo"
   }
 }

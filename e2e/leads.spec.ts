@@ -35,6 +35,9 @@ test('invalid phone shows a Spanish error', async ({ page }) => {
   await page.locator('select[name=state]').selectOption('Nayarit');
   await page.getByRole('button', { name: 'Enviar' }).click();
   await expect(page.getByText('Escribe un WhatsApp de 10 dígitos')).toBeVisible();
+  // What the visitor typed survives the error.
+  await expect(page.getByLabel('Tu nombre')).toHaveValue('Ana');
+  await expect(page.locator('select[name=state]')).toHaveValue('Nayarit');
 });
 
 test('wholesale page has a wholesale lead form', async ({ page }) => {

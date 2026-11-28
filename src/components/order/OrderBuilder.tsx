@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useEffect, useRef, useState } from 'react';
+import { startTransition, useActionState, useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { getProductById } from '@/lib/catalog/products';
@@ -11,6 +11,7 @@ import { submitOrderAction, type SubmitOrderResult } from '@/lib/orders/actions'
 import { track } from '@/lib/analytics/events';
 import { useCart } from './cart-store';
 import { useAvailability } from './useAvailability';
+import { clearOrderKey, orderKeyFor } from './order-key';
 
 const field =
   'w-full rounded border border-oro/35 bg-black/30 px-3 py-3 text-base text-crema placeholder:text-crema/40 focus:border-oro focus:outline-none';
@@ -22,15 +23,22 @@ export function OrderBuilder() {
   const locale = useLocale() as 'es' | 'en';
   const cart = useCart();
   const unavailable = useAvailability();
-  // Created on first submit (not during prerender) and reused for retries/double taps.
-  const idempotencyKey = useRef<string | null>(null);
   const [isBusiness, setIsBusiness] = useState(false);
-  const [state, action, pending] = useActionState<SubmitOrderResult | null, FormData>(submitOrderAction, null);
+  const [state, action, pending] = useActionState<SubmitOrderResult | null, FormData>(async (prev, formData) => {
+    // Same cart → same key, so double taps and retries after a lost response hit the same order.
+    formData.set('idempotencyKey', orderKeyFor(String(formData.get('items') ?? '')));
+    try {
+      return await submitOrderAction(prev, formData);
+    } catch {
+      return { ok: false, errors: { form: 'network' } };
+    }
+  }, null);
 
   const success = state?.ok ? state : null;
   useEffect(() => {
     if (success) {
       cart.clear();
+      clearOrderKey();
       track('order_submitted', { number: success.number });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -168,16 +176,15 @@ export function OrderBuilder() {
       <section>
         <h2 className="font-display text-3xl">{t('detailsTitle')}</h2>
         <form
-          action={action}
+          // Submitted by hand (not via the action prop) so React never clears what the customer typed after an error.
           onSubmit={(e) => {
-            idempotencyKey.current ??= crypto.randomUUID();
-            const input = e.currentTarget.elements.namedItem('idempotencyKey') as HTMLInputElement;
-            input.value = idempotencyKey.current;
+            e.preventDefault();
+            const formData = new FormData(e.currentTarget);
+            startTransition(() => action(formData));
           }}
           className="mt-4 flex flex-col gap-4"
           noValidate
         >
-          <input type="hidden" name="idempotencyKey" defaultValue="" />
           <input type="hidden" name="locale" value={locale} />
           <input
             type="hidden"
