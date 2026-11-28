@@ -1,10 +1,14 @@
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Cormorant_Garamond, Inter } from 'next/font/google';
+import { Cormorant_Garamond, Inter, Pinyon_Script } from 'next/font/google';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
+import { WhatsAppFab } from '@/components/layout/WhatsAppFab';
+import { AgeGate } from '@/components/layout/AgeGate';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -12,6 +16,7 @@ const cormorant = Cormorant_Garamond({
   style: ['normal', 'italic'],
   variable: '--font-cormorant',
 });
+const script = Pinyon_Script({ subsets: ['latin'], weight: '400', variable: '--font-script' });
 const inter = Inter({ subsets: ['latin'], weight: ['400', '600'], variable: '--font-inter' });
 
 export function generateStaticParams() {
@@ -30,9 +35,15 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className={`${cormorant.variable} ${inter.variable} h-full antialiased`}>
+    <html lang={locale} className={`${cormorant.variable} ${inter.variable} ${script.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-noche text-crema">
-        <NextIntlClientProvider>{children as ReactNode}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <Header />
+          {children as ReactNode}
+          <Footer />
+          <WhatsAppFab />
+          <AgeGate />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

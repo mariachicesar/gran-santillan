@@ -20,3 +20,10 @@ body {
   color: var(--color-crema);
   font-family: var(--font-sans);
 }
+
+/* Age gate: someone who answers "No" sees no site content. */
+html[data-age-denied] main,
+html[data-age-denied] header,
+html[data-age-denied] footer {
+  display: none;
+}
