@@ -297,5 +297,11 @@
     "why3Body": "Jugs, crystal bottles, liqueurs, cream liqueurs and barrels for every kind of customer.",
     "formTitle": "Request distributor information",
     "formNote": "Distributor terms are discussed directly."
+  },
+  "consent": {
+    "body": "We use cookies to measure visits and improve our ads. Your choice.",
+    "more": "Privacy notice",
+    "accept": "Accept all",
+    "essential": "Only necessary"
   }
 }

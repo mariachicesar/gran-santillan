@@ -4,7 +4,7 @@ import { PhotoSlot } from '@/components/PhotoSlot';
 import { pageMetadata } from '@/lib/page-meta';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/historia'>) {
-  return pageMetadata((await params).locale, 'story');
+  return pageMetadata((await params).locale, 'story', '/historia');
 }
 
 export default async function StoryPage({ params }: PageProps<'/[locale]/historia'>) {

@@ -9,6 +9,9 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { WhatsAppFab } from '@/components/layout/WhatsAppFab';
 import { AgeGate } from '@/components/layout/AgeGate';
+import { ConsentBanner } from '@/components/layout/ConsentBanner';
+import { Analytics } from '@vercel/analytics/next';
+import { siteUrl } from '@/lib/site';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -26,7 +29,17 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'home' });
-  return { title: t('metaTitle'), description: t('metaDescription') };
+  return {
+    metadataBase: new URL(siteUrl()),
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+    openGraph: {
+      siteName: 'El Gran Santillán',
+      type: 'website',
+      locale: locale === 'es' ? 'es_MX' : 'en_US',
+      images: [{ url: '/brand/banner.jpeg', width: 960, height: 640, alt: 'El Gran Santillán' }],
+    },
+  };
 }
 
 export default async function LocaleLayout({ children, params }: LayoutProps<'/[locale]'>) {
@@ -43,6 +56,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
           <Footer />
           <WhatsAppFab />
           <AgeGate />
+          <ConsentBanner />
+          <Analytics />
         </NextIntlClientProvider>
       </body>
     </html>

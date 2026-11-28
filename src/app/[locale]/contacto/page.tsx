@@ -2,11 +2,12 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/page-meta';
 import { whatsappUrl } from '@/lib/whatsapp';
 import { FACEBOOK_URL } from '@/components/layout/Footer';
+import { TrackedAnchor } from '@/components/TrackedAnchor';
 
 const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Morelos+52,+Tequila,+Jalisco+46400';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/contacto'>) {
-  return pageMetadata((await params).locale, 'contact');
+  return pageMetadata((await params).locale, 'contact', '/contacto');
 }
 
 export default async function ContactPage({ params }: PageProps<'/[locale]/contacto'>) {
@@ -24,14 +25,16 @@ export default async function ContactPage({ params }: PageProps<'/[locale]/conta
         <section className="flex flex-col gap-4 rounded-lg border border-oro/30 p-8">
           <h2 className="font-display text-3xl">WhatsApp</h2>
           <p className="text-2xl">{tf('phone')}</p>
-          <a
+          <TrackedAnchor
+            event="whatsapp_click"
+            eventProps={{ where: 'contact' }}
             href={whatsappUrl(tc('whatsappHello'))}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-auto rounded bg-[#25d366] px-6 py-3 text-center font-semibold text-white hover:brightness-110"
           >
             {t('whatsappCta')}
-          </a>
+          </TrackedAnchor>
         </section>
         <section className="flex flex-col gap-3 rounded-lg border border-oro/30 p-8">
           <h2 className="font-display text-3xl">{t('visitTitle')}</h2>

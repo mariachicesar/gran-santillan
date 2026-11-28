@@ -3,7 +3,7 @@ import { PartyCalculator } from '@/components/order/PartyCalculator';
 import { pageMetadata } from '@/lib/page-meta';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/fiestas'>) {
-  return pageMetadata((await params).locale, 'party');
+  return pageMetadata((await params).locale, 'party', '/fiestas');
 }
 
 export default async function PartyPage({ params }: PageProps<'/[locale]/fiestas'>) {

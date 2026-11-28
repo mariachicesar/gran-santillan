@@ -5,7 +5,7 @@ import { LegalPage } from '@/components/LegalPage';
 import { pageMetadata } from '@/lib/page-meta';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/privacidad'>) {
-  return pageMetadata((await params).locale, 'privacy');
+  return pageMetadata((await params).locale, 'privacy', '/privacidad');
 }
 
 export default async function PrivacyPage({ params }: PageProps<'/[locale]/privacidad'>) {

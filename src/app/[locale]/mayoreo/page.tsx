@@ -4,7 +4,7 @@ import { pageMetadata } from '@/lib/page-meta';
 import { LeadForm } from '@/components/leads/LeadForm';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/mayoreo'>) {
-  return pageMetadata((await params).locale, 'wholesale');
+  return pageMetadata((await params).locale, 'wholesale', '/mayoreo');
 }
 
 export default async function WholesalePage({ params }: PageProps<'/[locale]/mayoreo'>) {

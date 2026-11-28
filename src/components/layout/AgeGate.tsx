@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
 import { Logo } from '@/components/brand/Logo';
+import { track } from '@/lib/analytics/events';
 
 export const AGE_COOKIE = 'gs_age_ok';
 const listeners = new Set<() => void>();
@@ -24,6 +25,7 @@ export function AgeGate() {
   const accept = () => {
     document.cookie = `${AGE_COOKIE}=1; Max-Age=${60 * 60 * 24 * 365}; Path=/; SameSite=Lax`;
     listeners.forEach((l) => l());
+    track('age_gate_pass');
   };
   const deny = () => {
     document.documentElement.dataset.ageDenied = '1';

@@ -8,7 +8,7 @@ import { pageMetadata } from '@/lib/page-meta';
 const LINES: ProductLine[] = ['destilados', 'rosado', 'licores', 'cremas', 'barricas'];
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/productos'>) {
-  return pageMetadata((await params).locale, 'products');
+  return pageMetadata((await params).locale, 'products', '/productos');
 }
 
 export default async function ProductsPage({ params }: PageProps<'/[locale]/productos'>) {

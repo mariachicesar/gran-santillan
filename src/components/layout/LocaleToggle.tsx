@@ -3,6 +3,7 @@
 import { Suspense } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
+import { track } from '@/lib/analytics/events';
 
 /** Wrapped in Suspense: on dynamic routes the pathname is request data. Fallback links to the other locale's home. */
 export function LocaleToggle({ className = '' }: { className?: string }) {
@@ -26,6 +27,7 @@ function Toggle({ className, pathname }: { className: string; pathname: string }
       href={pathname}
       locale={other}
       hrefLang={other}
+      onClick={() => track('locale_switch', { to: other })}
       className={`text-oro hover:text-crema transition-colors ${className}`}
     >
       {t('switchLocale')}

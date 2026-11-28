@@ -3,7 +3,7 @@ import { LeadForm } from '@/components/leads/LeadForm';
 import { pageMetadata } from '@/lib/page-meta';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/distribuidores'>) {
-  return pageMetadata((await params).locale, 'distributors');
+  return pageMetadata((await params).locale, 'distributors', '/distribuidores');
 }
 
 export default async function DistributorsPage({ params }: PageProps<'/[locale]/distribuidores'>) {

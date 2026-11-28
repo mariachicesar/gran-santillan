@@ -297,5 +297,11 @@
     "why3Body": "Garrafas, botellas de cristal, licores, cremas y barricas para cada tipo de cliente.",
     "formTitle": "Solicita información para distribuidores",
     "formNote": "Las condiciones para distribuidores se platican directamente."
+  },
+  "consent": {
+    "body": "Usamos cookies para medir visitas y mejorar nuestros anuncios. Tú decides.",
+    "more": "Aviso de privacidad",
+    "accept": "Aceptar todas",
+    "essential": "Solo necesarias"
   }
 }

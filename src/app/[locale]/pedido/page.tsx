@@ -3,7 +3,7 @@ import { OrderBuilder } from '@/components/order/OrderBuilder';
 import { pageMetadata } from '@/lib/page-meta';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/pedido'>) {
-  return { ...(await pageMetadata((await params).locale, 'order')), robots: { index: false } };
+  return { ...(await pageMetadata((await params).locale, 'order', '/pedido')), robots: { index: false } };
 }
 
 export default async function OrderPage({ params }: PageProps<'/[locale]/pedido'>) {

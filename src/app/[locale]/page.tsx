@@ -6,6 +6,13 @@ import { getProducts } from '@/lib/catalog/products';
 import { ProductCard } from '@/components/product/ProductCard';
 import { PhotoSlot } from '@/components/PhotoSlot';
 import { FACEBOOK_URL } from '@/components/layout/Footer';
+import { JsonLd } from '@/components/JsonLd';
+import { localBusinessJsonLd, organizationJsonLd } from '@/lib/seo/jsonld';
+import { localeAlternates } from '@/lib/page-meta';
+
+export async function generateMetadata({ params }: PageProps<'/[locale]'>) {
+  return { alternates: localeAlternates((await params).locale, '') };
+}
 
 export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   const { locale } = (await params) as { locale: Locale };
@@ -17,6 +24,8 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
 
   return (
     <main className="flex-1">
+      <JsonLd data={localBusinessJsonLd()} />
+      <JsonLd data={organizationJsonLd()} />
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-oro/20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-[1.1fr_1fr] md:py-20">

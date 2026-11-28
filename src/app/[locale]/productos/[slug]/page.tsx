@@ -7,6 +7,10 @@ import { getProductBySlug, getProducts } from '@/lib/catalog/products';
 import { formatMXN } from '@/lib/money';
 import { whatsappUrl } from '@/lib/whatsapp';
 import { AddToOrderButton } from '@/components/product/AddToOrderButton';
+import { JsonLd } from '@/components/JsonLd';
+import { TrackedAnchor } from '@/components/TrackedAnchor';
+import { productJsonLd } from '@/lib/seo/jsonld';
+import { localeAlternates } from '@/lib/page-meta';
 
 export function generateStaticParams() {
   return getProducts().map((p) => ({ slug: p.slug }));
@@ -19,6 +23,8 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/producto
   return {
     title: `${p.name[locale]} · ${p.presentation[locale]} · El Gran Santillán`,
     description: p.description[locale],
+    alternates: localeAlternates(locale, `/productos/${p.slug}`),
+    openGraph: { images: p.images.map((url) => ({ url })) },
   };
 }
 
@@ -32,6 +38,7 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-12">
+      <JsonLd data={productJsonLd(p, locale)} />
       <Link href="/productos" className="text-sm text-oro hover:underline">
         ← {t('back')}
       </Link>
@@ -58,14 +65,16 @@ export default async function ProductPage({ params }: PageProps<'/[locale]/produ
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <AddToOrderButton productId={p.id} />
-            <a
+            <TrackedAnchor
+              event="whatsapp_click"
+              eventProps={{ where: 'product', productId: p.id }}
               href={whatsappUrl(`${t('askWhatsapp')}: ${p.name[locale]} (${p.presentation[locale]})`)}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-oro hover:underline"
             >
               {t('askWhatsapp')}
-            </a>
+            </TrackedAnchor>
           </div>
           <p className="mt-4 text-xs font-semibold text-crema/60">{tc('legend')}</p>
         </div>
