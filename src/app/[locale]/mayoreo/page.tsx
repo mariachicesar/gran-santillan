@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/page-meta';
+import { LeadForm } from '@/components/leads/LeadForm';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/mayoreo'>) {
   return pageMetadata((await params).locale, 'wholesale');
@@ -11,6 +12,7 @@ export default async function WholesalePage({ params }: PageProps<'/[locale]/may
   setRequestLocale(locale);
   const t = await getTranslations('wholesale');
   const tc = await getTranslations('common');
+  const tl = await getTranslations('lead');
   const steps = [t('step1'), t('step2'), t('step3'), t('step4')];
 
   return (
@@ -33,6 +35,14 @@ export default async function WholesalePage({ params }: PageProps<'/[locale]/may
         <Link href="/pedido" className="mt-6 inline-block rounded bg-oro px-6 py-3 font-semibold text-noche hover:bg-crema">
           {t('orderCta')}
         </Link>
+      </section>
+
+      <section className="mt-12 rounded-lg border border-oro/30 p-8">
+        <h2 className="font-display text-3xl">{tl('wholesaleTitle')}</h2>
+        <p className="mt-2 text-crema/75">{tl('wholesaleLead')}</p>
+        <div className="mt-6">
+          <LeadForm kind="mayoreo" />
+        </div>
       </section>
 
       <p className="mt-10 text-crema/80">
