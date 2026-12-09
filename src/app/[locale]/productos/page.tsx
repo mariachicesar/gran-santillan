@@ -5,7 +5,7 @@ import type { ProductLine } from '@/lib/catalog/types';
 import { ProductCard } from '@/components/product/ProductCard';
 import { pageMetadata } from '@/lib/page-meta';
 
-const LINES: ProductLine[] = ['destilados', 'rosado', 'licores', 'cremas', 'barricas'];
+const LINES: ProductLine[] = ['destilados', 'garrafas', 'licores', 'cremas', 'especiales'];
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/productos'>) {
   return pageMetadata((await params).locale, 'products', '/productos');

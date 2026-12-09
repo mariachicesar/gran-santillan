@@ -77,24 +77,30 @@
   },
   "products": {
     "metaTitle": "Productos · El Gran Santillán",
-    "metaDescription": "Destilados de agave, licores y cremas de Tequila, Jalisco. Garrafas de 5 L, botellas de cristal y barricas grabadas.",
+    "metaDescription": "Destilados de agave, licores y cremas al licor de Tequila, Jalisco. Botellas de 750 ml, garrafas de 5 L y kits de regalo.",
     "title": "Nuestros productos",
     "lead": "Precios en pesos mexicanos. El precio de mayoreo aplica por producto al llegar a la cantidad indicada.",
     "line_destilados": "Destilados de agave",
-    "line_rosado": "Rosado",
     "line_licores": "Licores",
     "line_cremas": "Cremas",
-    "line_barricas": "Barricas",
     "cat_tequila": "Tequila",
     "cat_destilado_de_agave": "Destilado de agave",
-    "cat_licor": "Licor de agave",
+    "cat_licor": "Licor",
     "cat_crema": "Crema de licor",
     "retail": "Precio",
     "wholesaleFrom": "Mayoreo desde {qty} piezas: {price} c/u",
     "view": "Ver producto",
     "addToOrder": "Agregar al pedido",
     "back": "Todos los productos",
-    "askWhatsapp": "¿Dudas? Pregúntanos por WhatsApp"
+    "askWhatsapp": "¿Dudas? Pregúntanos por WhatsApp",
+    "line_garrafas": "Garrafas 5 L",
+    "line_especiales": "Especiales",
+    "cat_surtido": "Kit de regalo",
+    "priceTbd": "Precio por confirmar",
+    "askPrice": "Pregúntanos el precio por WhatsApp",
+    "caseOnly": "{price} c/u · se vende por caja de {qty}",
+    "minQty": "Mínimo {qty} piezas",
+    "abv": "{abv}% Alc. Vol."
   },
   "wholesale": {
     "metaTitle": "Mayoreo · El Gran Santillán",
@@ -213,7 +219,8 @@
     "added": "Listo, lo agregamos a tu pedido",
     "goToOrder": "Ir a mi pedido",
     "eventsTitle": "Para todo tipo de fiesta",
-    "events": "Bodas · XV años · Bautizos · Primeras comuniones · Cumpleaños · Carnes asadas · Posadas"
+    "events": "Bodas · XV años · Bautizos · Primeras comuniones · Cumpleaños · Carnes asadas · Posadas",
+    "caseNote": "Las garrafas se venden por caja de {min}; agregaremos {min} a tu pedido."
   },
   "status": {
     "metaTitle": "Tu pedido · El Gran Santillán",
@@ -295,7 +302,7 @@
     "why2Title": "Una historia que vende",
     "why2Body": "Hecho por familia, aprobado por mariachi. Tus clientes lo entienden en una frase.",
     "why3Title": "Envíos a todo México",
-    "why3Body": "Garrafas, botellas de cristal, licores, cremas y barricas para cada tipo de cliente.",
+    "why3Body": "Garrafas, botellas, licores, cremas y kits de regalo para cada tipo de cliente.",
     "formTitle": "Solicita información para distribuidores",
     "formNote": "Las condiciones para distribuidores se platican directamente."
   },

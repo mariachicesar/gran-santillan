@@ -4,6 +4,7 @@ import { useId, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { getProducts } from '@/lib/catalog/products';
+import { minOrderQty } from '@/lib/pricing';
 import { suggestForParty } from '@/lib/party';
 import { track } from '@/lib/analytics/events';
 import { useCart } from './cart-store';
@@ -17,7 +18,7 @@ export function PartyCalculator() {
   const locale = useLocale() as 'es' | 'en';
   const cart = useCart();
   const unavailable = useAvailability();
-  const jugs = getProducts().filter((p) => p.sizeMl === 5000 && !unavailable[p.id]);
+  const jugs = getProducts().filter((p) => p.sizeMl === 5000 && minOrderQty(p) !== null && !unavailable[p.id]);
   const [guests, setGuests] = useState('');
   const [hours, setHours] = useState('');
   const [productId, setProductId] = useState(jugs[0]?.id ?? '');
@@ -25,6 +26,10 @@ export function PartyCalculator() {
   const ids = { g: useId(), h: useId(), p: useId() };
 
   const s = suggestForParty({ guests: Number(guests), hours: Number(hours) });
+  const jug = jugs.find((p) => p.id === productId);
+  const min = jug ? (minOrderQty(jug) ?? 1) : 1;
+  // Garrafas sold only by the case: never put fewer than the minimum in the cart.
+  const toAdd = Math.max(s.garrafas5L, min);
 
   return (
     <div className="rounded-lg border border-cempasuchil/50 bg-black/30 p-6 sm:p-8">
@@ -76,15 +81,20 @@ export function PartyCalculator() {
           ? t('result', { garrafas: s.garrafas5L, liters: s.liters.toLocaleString(locale === 'es' ? 'es-MX' : 'en-US') })
           : t('resultEmpty')}
       </p>
+      {s.garrafas5L > 0 && s.garrafas5L < min ? (
+        <p data-testid="party-case-note" className="mt-2 text-sm text-crema/70">
+          {t('caseNote', { min })}
+        </p>
+      ) : null}
 
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <button
           type="button"
           disabled={s.garrafas5L === 0 || !productId}
           onClick={() => {
-            cart.add(productId, s.garrafas5L);
+            cart.add(productId, toAdd);
             setAdded(true);
-            track('party_calc_used', { guests: Number(guests), hours: Number(hours), garrafas: s.garrafas5L });
+            track('party_calc_used', { guests: Number(guests), hours: Number(hours), garrafas: toAdd });
           }}
           className="rounded bg-cempasuchil px-6 py-3 font-semibold text-noche hover:bg-crema disabled:opacity-50"
         >

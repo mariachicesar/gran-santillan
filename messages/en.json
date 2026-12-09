@@ -77,24 +77,30 @@
   },
   "products": {
     "metaTitle": "Products · El Gran Santillán",
-    "metaDescription": "Agave spirits, liqueurs and cream liqueurs from Tequila, Jalisco. 5 L jugs, crystal bottles and engraved barrels.",
+    "metaDescription": "Agave spirits, liqueurs and cream liqueurs from Tequila, Jalisco. 750 ml bottles, 5 L jugs and gift sets.",
     "title": "Our products",
     "lead": "Prices in Mexican pesos. Wholesale pricing applies per product once you reach the listed quantity.",
     "line_destilados": "Agave spirits",
-    "line_rosado": "Rosado",
     "line_licores": "Liqueurs",
     "line_cremas": "Cream liqueurs",
-    "line_barricas": "Barrels",
     "cat_tequila": "Tequila",
     "cat_destilado_de_agave": "Agave spirit",
-    "cat_licor": "Agave liqueur",
+    "cat_licor": "Liqueur",
     "cat_crema": "Cream liqueur",
     "retail": "Price",
     "wholesaleFrom": "Wholesale from {qty} units: {price} each",
     "view": "View product",
     "addToOrder": "Add to order",
     "back": "All products",
-    "askWhatsapp": "Questions? Ask us on WhatsApp"
+    "askWhatsapp": "Questions? Ask us on WhatsApp",
+    "line_garrafas": "5 L jugs",
+    "line_especiales": "Specialties",
+    "cat_surtido": "Gift set",
+    "priceTbd": "Price to be confirmed",
+    "askPrice": "Ask us for the price on WhatsApp",
+    "caseOnly": "{price} each · sold by the case of {qty}",
+    "minQty": "Minimum {qty} units",
+    "abv": "{abv}% ABV"
   },
   "wholesale": {
     "metaTitle": "Wholesale · El Gran Santillán",
@@ -213,7 +219,8 @@
     "added": "Done, added to your order",
     "goToOrder": "Go to my order",
     "eventsTitle": "For every kind of celebration",
-    "events": "Weddings · Quinceañeras · Baptisms · First communions · Birthdays · Cookouts · Posadas"
+    "events": "Weddings · Quinceañeras · Baptisms · First communions · Birthdays · Cookouts · Posadas",
+    "caseNote": "Jugs are sold by the case of {min}; we will add {min} to your order."
   },
   "status": {
     "metaTitle": "Your order · El Gran Santillán",
@@ -295,7 +302,7 @@
     "why2Title": "A story that sells",
     "why2Body": "Made by family, approved by mariachi. Your customers get it in one sentence.",
     "why3Title": "Shipping across Mexico",
-    "why3Body": "Jugs, crystal bottles, liqueurs, cream liqueurs and barrels for every kind of customer.",
+    "why3Body": "Jugs, bottles, liqueurs, cream liqueurs and gift sets for every kind of customer.",
     "formTitle": "Request distributor information",
     "formNote": "Distributor terms are discussed directly."
   },

@@ -111,21 +111,35 @@ test('receipts are served sandboxed so a malicious file cannot run as the site',
   expect(res.headers()['content-security-policy']).toContain('sandbox');
 });
 
+test('distributor prices fill in only for full cases of 12', async ({ page }) => {
+  const o = await seedOrder({ customer_name: 'Distribuidor Prueba', phone: '523312345678' });
+  await login(page);
+  await page.getByRole('link', { name: new RegExp(o.number) }).click();
+  await page.getByLabel('Agregar producto').selectOption({ label: 'Reposado · Botella 750 ml' });
+  await page.getByRole('button', { name: '+' }).click();
+  await expect(page.getByLabel('Precio unitario reposado-750')).toHaveValue('300.00');
+  await page.getByLabel('Cantidad reposado-750').fill('12');
+  await page.getByRole('button', { name: 'Aplicar precio distribuidor (caja de 12)' }).click();
+  await expect(page.getByLabel('Precio unitario reposado-750')).toHaveValue('252.00');
+  await expect(page.getByLabel('Precio unitario blanco-5l')).toHaveValue('350.00');
+});
+
 test('marking a product sold out stops online orders for it', async ({ page, browser, baseURL }) => {
   await login(page);
   await page.goto('/admin/productos');
-  await page.getByLabel('Estado de Crema de Taro').selectOption('agotado');
+  await page.getByLabel('Estado de Extra Añejo · Botella 750 ml').selectOption('agotado');
   await expect(page.getByText('Guardado')).toBeVisible();
 
   const ctx = await browser.newContext({ locale: 'es-MX' });
   await ctx.addCookies([{ name: 'gs_age_ok', value: '1', url: baseURL! }]);
   const shopper = await ctx.newPage();
-  await shopper.goto('/es/productos/crema-de-taro');
+  // A product no other spec orders, so flipping it can't break tests running in parallel.
+  await shopper.goto('/es/productos/extra-anejo-750');
   await expect(shopper.getByText('Agotado — pregúntanos por WhatsApp')).toBeVisible();
   await expect(shopper.getByRole('button', { name: 'Agregar al pedido' })).toHaveCount(0);
   await ctx.close();
 
-  await page.getByLabel('Estado de Crema de Taro').selectOption('disponible');
+  await page.getByLabel('Estado de Extra Añejo · Botella 750 ml').selectOption('disponible');
   await expect(page.getByText('Guardado')).toBeVisible();
 });
 

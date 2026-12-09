@@ -19,13 +19,34 @@ async function fillDetails(page: Page, name: string) {
   await page.getByLabel('Código postal').fill('44100');
 }
 
-test('6 of a product gets the wholesale price', async ({ page }) => {
-  await addFromProductPage(page, 'blanco-garrafa-5l', 6);
+test('a case of 12 bottles gets the mayoreo price', async ({ page }) => {
+  await addFromProductPage(page, 'reposado-750', 12);
+  await page.goto('/es/pedido');
+  const line = page.getByTestId('cart-line-reposado-750');
+  await expect(line).toContainText('$280.00 MXN');
+  await expect(line).toContainText('Mayoreo');
+  await expect(page.getByTestId('cart-subtotal')).toContainText('$3,360.00 MXN');
+});
+
+test('one bottle is priced at retail', async ({ page }) => {
+  await addFromProductPage(page, 'reposado-750', 1);
+  await page.goto('/es/pedido');
+  await expect(page.getByTestId('cart-line-reposado-750')).toContainText('Menudeo');
+  await expect(page.getByTestId('cart-subtotal')).toContainText('$300.00 MXN');
+});
+
+test('garrafas are sold by the case of 6 and cannot go below it', async ({ page }) => {
+  await page.goto('/es/productos/blanco-garrafa-5l');
+  await expect(page.getByLabel('Cantidad')).toHaveValue('6');
+  await expect(page.getByText('Mínimo 6 piezas')).toBeVisible();
+  await page.getByLabel('Cantidad').fill('2');
+  await page.getByRole('button', { name: 'Agregar al pedido' }).click();
   await page.goto('/es/pedido');
   const line = page.getByTestId('cart-line-blanco-5l');
-  await expect(line).toContainText('$780.00 MXN');
-  await expect(line).toContainText('Mayoreo');
-  await expect(page.getByTestId('cart-subtotal')).toContainText('$4,680.00 MXN');
+  await expect(line).toContainText('6');
+  await expect(line).toContainText('$350.00 MXN');
+  await expect(page.getByTestId('cart-subtotal')).toContainText('$2,100.00 MXN');
+  await expect(line.getByRole('button', { name: 'Menos' })).toBeDisabled();
 });
 
 test('party calculator suggests 6 garrafas for 100 guests × 5 h and adds them', async ({ page }) => {
@@ -40,14 +61,25 @@ test('party calculator suggests 6 garrafas for 100 guests × 5 h and adds them',
   await expect(page.getByTestId('cart-line-blanco-5l')).toContainText('6');
 });
 
+test('a small party still gets a full case of garrafas', async ({ page }) => {
+  await page.goto('/es/fiestas');
+  await page.getByLabel('Invitados').fill('10');
+  await page.getByLabel('Horas de fiesta').fill('2');
+  await expect(page.getByTestId('party-result')).toContainText('1 garrafas');
+  await expect(page.getByTestId('party-case-note')).toContainText('caja de 6');
+  await page.getByRole('button', { name: 'Agregar al pedido' }).click();
+  await page.goto('/es/pedido');
+  await expect(page.getByTestId('cart-subtotal')).toContainText('$2,100.00 MXN');
+});
+
 test('cart survives switching language', async ({ page }) => {
-  await addFromProductPage(page, 'rosado-750', 2);
+  await addFromProductPage(page, 'reposado-750', 2);
   await page.goto('/en/pedido');
-  await expect(page.getByTestId('cart-line-rosado-750')).toBeVisible();
+  await expect(page.getByTestId('cart-line-reposado-750')).toBeVisible();
 });
 
 test('submitting an order shows the number and a WhatsApp handoff', async ({ page }) => {
-  await addFromProductPage(page, 'reposado-garrafa-5l', 2);
+  await addFromProductPage(page, 'anejo-750', 2);
   await page.goto('/es/pedido');
   await expect(page.locator('main')).toContainText(LEGEND);
   await fillDetails(page, 'Prueba Envío');
@@ -62,7 +94,7 @@ test('submitting an order shows the number and a WhatsApp handoff', async ({ pag
 });
 
 test('double-clicking submit creates one order', async ({ page }) => {
-  await addFromProductPage(page, 'anejo-garrafa-5l', 1);
+  await addFromProductPage(page, 'anejo-750', 1);
   await page.goto('/es/pedido');
   await fillDetails(page, 'Doble Click');
   await page.getByRole('button', { name: 'Enviar pedido' }).dblclick();
@@ -72,7 +104,7 @@ test('double-clicking submit creates one order', async ({ page }) => {
 });
 
 test('a lost response then a retry creates one order', async ({ page }) => {
-  await addFromProductPage(page, 'anejo-garrafa-5l', 1);
+  await addFromProductPage(page, 'anejo-750', 1);
   await page.goto('/es/pedido');
   await fillDetails(page, 'Respuesta Perdida');
   let first = true;
@@ -93,7 +125,7 @@ test('a lost response then a retry creates one order', async ({ page }) => {
 });
 
 test('a lost response, a reload and a resubmit still create one order', async ({ page }) => {
-  await addFromProductPage(page, 'anejo-garrafa-5l', 2);
+  await addFromProductPage(page, 'anejo-750', 2);
   await page.goto('/es/pedido');
   await fillDetails(page, 'Recarga Tras Error');
   await page.route('**/es/pedido', async (route) => {
@@ -115,7 +147,7 @@ test('a lost response, a reload and a resubmit still create one order', async ({
 });
 
 test('missing name shows a Spanish error and creates nothing', async ({ page }) => {
-  await addFromProductPage(page, 'anejo-garrafa-5l', 1);
+  await addFromProductPage(page, 'anejo-750', 1);
   await page.goto('/es/pedido');
   await fillDetails(page, ' ');
   await page.getByRole('button', { name: 'Enviar pedido' }).click();

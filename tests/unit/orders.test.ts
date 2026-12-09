@@ -25,7 +25,7 @@ const input = (over: Partial<NewOrderInput> = {}): NewOrderInput => ({
   locale: 'es',
   items: [
     { productId: 'blanco-5l', qty: 6 },
-    { productId: 'crema-coco-1l', qty: 2 },
+    { productId: 'reposado-750', qty: 2 },
   ],
   customerName: 'Ana López',
   phone: '374 102 3424',
@@ -44,9 +44,9 @@ const eventCount = async (orderId: string) =>
 async function quoted() {
   const o = await createOrder(db, input());
   await quoteOrder(db, o.id, {
-    items: [{ productId: 'blanco-5l', qty: 6, unitPrice: 78000 }],
+    items: [{ productId: 'blanco-5l', qty: 6, unitPrice: 35000 }],
     shippingCentavos: 25000,
-    totalCentavos: 6 * 78000 + 25000,
+    totalCentavos: 6 * 35000 + 25000,
     actor: 'owner@example.com',
   });
   return o;
@@ -62,7 +62,7 @@ test('createOrder saves a priced order in status nuevo', async () => {
   const blanco = getProductById('blanco-5l')!;
   expect(full!.items.find((i) => i.productId === 'blanco-5l')).toMatchObject(priceLine(blanco, 6));
   expect(full!.estimateSubtotal).toBe(
-    priceLine(blanco, 6).lineTotal + priceLine(getProductById('crema-coco-1l')!, 2).lineTotal,
+    priceLine(blanco, 6).lineTotal + priceLine(getProductById('reposado-750')!, 2).lineTotal,
   );
   expect(await eventCount(o.id)).toBe(1);
 });
@@ -106,8 +106,8 @@ test('quote can change quantities and remove items', async () => {
   const full = await getOrderById(db, o.id);
   expect(full!.status).toBe('cotizado');
   expect(full!.items).toHaveLength(1);
-  expect(full!.items[0]).toMatchObject({ productId: 'blanco-5l', qty: 6, unitPrice: 78000, lineTotal: 468000 });
-  expect(full!.totalCentavos).toBe(493000);
+  expect(full!.items[0]).toMatchObject({ productId: 'blanco-5l', qty: 6, unitPrice: 35000, lineTotal: 210000 });
+  expect(full!.totalCentavos).toBe(235000);
   const types = (await db.select().from(orderEvents).where(eq(orderEvents.orderId, o.id))).map((e) => e.type);
   expect(types).toEqual(expect.arrayContaining(['created', 'items_edited', 'quoted']));
 });

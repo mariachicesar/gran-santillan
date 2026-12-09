@@ -20,7 +20,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   const t = await getTranslations('home');
   const tc = await getTranslations('common');
   const tp = await getTranslations('story');
-  const featured = getProducts().filter((p) => ['reposado-5l', 'rosado-750', 'barrica-1l'].includes(p.id));
+  const featured = getProducts().filter((p) => ['reposado-750', 'anejo-cristalino-oro-750', 'crema-mazapan-750'].includes(p.id));
 
   return (
     <main className="flex-1">

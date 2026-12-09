@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { getProductById } from '@/lib/catalog/products';
 import { formatMXN } from '@/lib/money';
-import { priceLine } from '@/lib/pricing';
+import { minOrderQty, priceLine } from '@/lib/pricing';
 import { MX_STATES } from '@/lib/mx-states';
 import { submitOrderAction, type SubmitOrderResult } from '@/lib/orders/actions';
 import { track } from '@/lib/analytics/events';
@@ -71,10 +71,13 @@ export function OrderBuilder() {
     );
   }
 
+  // A saved cart can hold products that were hidden or lost their price since; skip those,
+  // and lift anything below its case minimum up to it.
   const lines = cart.items
     .map((i) => {
       const p = getProductById(i.productId);
-      return p ? { p, priced: priceLine(p, i.qty) } : null;
+      const min = p ? minOrderQty(p) : null;
+      return p && min !== null ? { p, min, priced: priceLine(p, Math.max(i.qty, min)) } : null;
     })
     .filter((l): l is NonNullable<typeof l> => l !== null);
 
@@ -107,8 +110,8 @@ export function OrderBuilder() {
     <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
       <section aria-label={tc('badge')}>
         <ul className="flex flex-col divide-y divide-oro/15 rounded-lg border border-oro/25">
-          {lines.map(({ p, priced }) => {
-            const missing = p.wholesaleMinQty - priced.qty;
+          {lines.map(({ p, min, priced }) => {
+            const missing = p.wholesale ? p.wholesale.minQty - priced.qty : 0;
             return (
               <li key={p.id} data-testid={`cart-line-${p.id}`} className="flex flex-col gap-2 p-4">
                 <div className="flex items-start justify-between gap-3">
@@ -130,8 +133,9 @@ export function OrderBuilder() {
                     <button
                       type="button"
                       aria-label={t('decrease')}
+                      disabled={min > 1 && priced.qty <= min}
                       onClick={() => cart.setQty(p.id, priced.qty - 1)}
-                      className="h-10 w-10 rounded border border-oro/40 text-lg"
+                      className="h-10 w-10 rounded border border-oro/40 text-lg disabled:opacity-40"
                     >
                       −
                     </button>

@@ -10,6 +10,7 @@ import { notify, statusUrl } from '@/lib/email/notify';
 import { isRateLimited } from '@/lib/security/rate-limit';
 import { clientIpHash, isBot } from '@/lib/security/request';
 import { getProductById } from '@/lib/catalog/products';
+import { minOrderQty } from '@/lib/pricing';
 import { whatsappUrl } from '@/lib/whatsapp';
 import { createOrder, getOrderById, OrderError } from './service';
 import { fieldErrors, orderFormSchema, type OrderForm } from './validation';
@@ -54,7 +55,12 @@ async function submitOrder(_prev: SubmitOrderResult | null, formData: FormData):
       .where(eq(orders.idempotencyKey, f.idempotencyKey));
     if (existing) return await success(f, existing.number, existing.token);
     const unavailable = await getUnavailable(db);
-    if (f.items.some((i) => !getProductById(i.productId) || unavailable[i.productId])) {
+    const sellable = (i: { productId: string; qty: number }) => {
+      const p = getProductById(i.productId);
+      const min = p ? minOrderQty(p) : null;
+      return min !== null && i.qty >= min && !unavailable[i.productId];
+    };
+    if (!f.items.every(sellable)) {
       return { ok: false, errors: { form: 'unavailable' } };
     }
     const ipHash = await clientIpHash();

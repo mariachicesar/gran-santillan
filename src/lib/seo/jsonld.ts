@@ -5,9 +5,25 @@ import { BUSINESS, siteUrl } from '@/lib/site';
 const CATEGORY: Record<LegalCategory, Record<Locale, string>> = {
   tequila: { es: 'Tequila', en: 'Tequila' },
   destilado_de_agave: { es: 'Destilado de agave', en: 'Agave spirit' },
-  licor: { es: 'Licor de agave', en: 'Agave liqueur' },
+  // Not "licor de agave": the licor labels list cane-sugar alcohol.
+  licor: { es: 'Licor', en: 'Liqueur' },
   crema: { es: 'Crema de licor', en: 'Cream liqueur' },
+  surtido: { es: 'Kit de regalo de destilados de agave y cremas de licor', en: 'Gift set of agave spirits and cream liqueurs' },
 };
+
+/** Public prices only: a retail Offer, a case-only Offer with its minimum, or none while the price is unconfirmed. */
+function offer(p: Product, url: string) {
+  const base = { '@type': 'Offer', priceCurrency: 'MXN', availability: 'https://schema.org/InStock', url, areaServed: 'MX' };
+  if (p.priceRetail !== null) return { ...base, price: (p.priceRetail / 100).toFixed(2) };
+  if (p.wholesale) {
+    return {
+      ...base,
+      price: (p.wholesale.unitPrice / 100).toFixed(2),
+      eligibleQuantity: { '@type': 'QuantitativeValue', minValue: p.wholesale.minQty },
+    };
+  }
+  return undefined;
+}
 
 export function organizationJsonLd() {
   return {
@@ -50,17 +66,10 @@ export function productJsonLd(p: Product, locale: Locale) {
     name: `${p.name[locale]} · ${p.presentation[locale]}`,
     description: p.description[locale],
     category: CATEGORY[p.legalCategory][locale],
-    image: p.images.map((i) => `${siteUrl()}${i}`),
+    image: p.images.map((i) => `${siteUrl()}${i.src}`),
     brand: { '@type': 'Brand', name: BUSINESS.name },
     url,
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'MXN',
-      price: (p.priceRetail / 100).toFixed(2),
-      availability: 'https://schema.org/InStock',
-      url,
-      areaServed: 'MX',
-    },
+    offers: offer(p, url),
   };
 }
 

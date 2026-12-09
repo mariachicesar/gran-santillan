@@ -3,6 +3,8 @@
 import { useActionState, useState } from 'react';
 import { adminQuote, type AdminResult } from '@/lib/admin/actions';
 import { formatMXN } from '@/lib/money';
+import { applyDistributorPrices } from '@/lib/admin/distributor';
+import type { PriceTier } from '@/lib/catalog/types';
 
 type Line = { productId: string; qty: number; unitPrice: number };
 type CatalogItem = { id: string; label: string; price: number };
@@ -14,12 +16,14 @@ const toCentavos = (v: string) => Math.round((Number(v.replace(/[$,\s]/g, '')) |
 export function QuoteEditor({
   orderId,
   catalog,
+  distributorPrices,
   initialItems,
   initialShipping,
   submitLabel,
 }: {
   orderId: string;
   catalog: CatalogItem[];
+  distributorPrices: Record<string, PriceTier>;
   initialItems: Line[];
   initialShipping: number;
   submitLabel: string;
@@ -78,6 +82,22 @@ export function QuoteEditor({
           </div>
         </div>
       ))}
+      {Object.keys(distributorPrices).length ? (
+        <button
+          type="button"
+          onClick={() =>
+            setLines((ls) =>
+              applyDistributorPrices(
+                ls.map((l) => ({ ...l, qty: Math.max(0, Math.floor(Number(l.qtyText) || 0)), unitPrice: toCentavos(l.price) })),
+                distributorPrices,
+              ).map((l) => ({ ...l, price: toPesos(l.unitPrice) })),
+            )
+          }
+          className="self-start rounded border border-oro/60 px-3 py-2 text-sm text-oro"
+        >
+          Aplicar precio distribuidor (caja de 12)
+        </button>
+      ) : null}
       <div className="flex gap-2">
         <select value={adding} onChange={(e) => setAdding(e.target.value)} className={field} aria-label="Agregar producto">
           <option value="">Agregar producto…</option>

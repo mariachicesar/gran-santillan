@@ -15,12 +15,12 @@ const order = (over: Partial<NotifyOrder> = {}): NotifyOrder => ({
   email: 'ana@example.com',
   city: 'Guadalajara',
   state: 'Jalisco',
-  estimateSubtotal: 468000,
+  estimateSubtotal: 210000,
   shippingCentavos: 25000,
-  totalCentavos: 493000,
+  totalCentavos: 235000,
   carrier: null,
   trackingNumber: null,
-  items: [{ productId: 'blanco-5l', qty: 6, unitPrice: 78000, lineTotal: 468000 }],
+  items: [{ productId: 'blanco-5l', qty: 6, unitPrice: 35000, lineTotal: 210000 }],
   ...over,
 });
 const bank = { bankName: 'BBVA', clabe: '012345678901234567', beneficiary: 'El Gran Santillán' };
@@ -34,7 +34,7 @@ test('quote email in English carries amount, CLABE, reference and status link', 
   expect(m.subject).toMatch(/quote/i);
   expect(m.subject).toContain('GS-1001');
   expect(m.html).toContain('012345678901234567');
-  expect(m.html).toContain('$4,930.00 MXN');
+  expect(m.html).toContain('$2,350.00 MXN');
   expect(m.html).toContain('GS-1001');
   expect(m.html).toContain('https://gs.example/en/pedido/tok_abcdefghijklmnopqrstuvwxyz0123');
 });
