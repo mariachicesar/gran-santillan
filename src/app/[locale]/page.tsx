@@ -131,7 +131,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
             className="group relative block overflow-hidden rounded-lg border border-oro/30"
           >
             <div className="relative aspect-[8/3]">
-              <Image src="/brand/banner2.jpeg" alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover opacity-70 transition-opacity group-hover:opacity-90" />
+              <Image src="/brand/social.jpg" alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover opacity-70 transition-opacity group-hover:opacity-90" />
             </div>
             <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-noche/90 to-transparent p-5">
               <span className="font-display text-2xl">{t('socialTitle')} →</span>

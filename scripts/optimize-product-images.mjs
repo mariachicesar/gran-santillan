@@ -93,3 +93,13 @@ for (const job of JOBS) {
     .toFile(dest);
   console.log(`${path.relative(process.cwd(), dest)}  ${info.width}x${info.height}  ${Math.round(info.size / 1024)} KB`);
 }
+
+// Home "follow us on Facebook" card (8:3): the five miniatures from the gift-set photo.
+{
+  const dest = path.resolve('public/brand/social.jpg');
+  const info = await sharp(cropped.kit)
+    .extract({ left: 0, top: 245, width: 1086, height: 407 })
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toFile(dest);
+  console.log(`${path.relative(process.cwd(), dest)}  ${info.width}x${info.height}  ${Math.round(info.size / 1024)} KB`);
+}
