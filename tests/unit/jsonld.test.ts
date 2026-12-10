@@ -49,7 +49,7 @@ test('licores are not called agave liqueurs, and no real product is labeled tequ
 
 test('local business has the Tequila address and phone', () => {
   const ld = localBusinessJsonLd();
-  expect(ld.telephone).toBe('+52 374 102 3424');
+  expect(ld.telephone).toBe('+52 33 1127 0372');
   expect(ld.address).toMatchObject({ streetAddress: 'Morelos 52', addressLocality: 'Tequila', addressRegion: 'Jalisco', postalCode: '46400', addressCountry: 'MX' });
 });
 

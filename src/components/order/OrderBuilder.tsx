@@ -202,7 +202,7 @@ export function OrderBuilder() {
           </label>
           <label className={labelCls}>
             {t('phone')}
-            <input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="374 102 3424" className={field} />
+            <input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="33 1234 5678" className={field} />
             <span className="text-xs text-crema/50">{t('phoneHint')}</span>
             {err('phone')}
           </label>

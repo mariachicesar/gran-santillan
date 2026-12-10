@@ -24,7 +24,7 @@ export async function seedOrder(
     locale: 'es',
     status: 'nuevo',
     customer_name: 'Cliente Semilla',
-    phone: '523741023424',
+    phone: '523311270372',
     city: 'Guadalajara',
     state: 'Jalisco',
     postal_code: '44100',

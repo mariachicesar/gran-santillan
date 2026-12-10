@@ -8,7 +8,7 @@ const order = (i: number, createdAt = new Date()) => ({
   idempotencyKey: `k${i}`,
   locale: 'es' as const,
   customerName: 'x',
-  phone: '523741023424',
+  phone: '523311270372',
   city: 'c',
   state: 's',
   postalCode: '1',
@@ -42,7 +42,7 @@ test('leads are limited separately', async () => {
     [1, 2, 3, 4, 5].map(() => ({
       kind: 'distribuidor' as const,
       name: 'n',
-      phone: '523741023424',
+      phone: '523311270372',
       city: 'c',
       state: 's',
       locale: 'es' as const,

@@ -13,7 +13,7 @@ async function addFromProductPage(page: Page, slug: string, qty: number) {
 
 async function fillDetails(page: Page, name: string) {
   await page.getByLabel('Nombre completo').fill(name);
-  await page.getByRole('textbox', { name: /^WhatsApp/ }).fill('374 102 3424');
+  await page.getByRole('textbox', { name: /^WhatsApp/ }).fill('33 1127 0372');
   await page.getByRole('textbox', { name: 'Ciudad', exact: true }).fill('Guadalajara');
   await page.locator('select[name=state]').selectOption('Jalisco');
   await page.getByLabel('Código postal').fill('44100');
@@ -87,10 +87,10 @@ test('submitting an order shows the number and a WhatsApp handoff', async ({ pag
   const number = await page.getByTestId('order-number').textContent();
   expect(number).toMatch(/^GS-\d{4,}$/);
   const wa = page.getByRole('link', { name: 'Continuar en WhatsApp' });
-  await expect(wa).toHaveAttribute('href', new RegExp(`^https://wa\\.me/523741023424\\?text=.*${number}`));
+  await expect(wa).toHaveAttribute('href', new RegExp(`^https://wa\\.me/523311270372\\?text=.*${number}`));
   await expect(page.getByRole('link', { name: 'Ver mi pedido' })).toHaveAttribute('href', /\/es\/pedido\/[A-Za-z0-9_-]{32}$/);
   const [row] = await query<{ phone: string; status: string }>('select phone, status from orders where number = $1', [number]);
-  expect(row).toEqual({ phone: '523741023424', status: 'nuevo' });
+  expect(row).toEqual({ phone: '523311270372', status: 'nuevo' });
 });
 
 test('double-clicking submit creates one order', async ({ page }) => {

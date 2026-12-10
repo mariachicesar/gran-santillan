@@ -28,7 +28,7 @@ const input = (over: Partial<NewOrderInput> = {}): NewOrderInput => ({
     { productId: 'reposado-750', qty: 2 },
   ],
   customerName: 'Ana López',
-  phone: '374 102 3424',
+  phone: '33 1127 0372',
   email: 'ana@example.com',
   city: 'Guadalajara',
   state: 'Jalisco',
@@ -58,7 +58,7 @@ test('createOrder saves a priced order in status nuevo', async () => {
   expect(o.token).toMatch(/^[A-Za-z0-9_-]{32}$/);
   const full = await getOrderById(db, o.id);
   expect(full!.status).toBe('nuevo');
-  expect(full!.phone).toBe('523741023424');
+  expect(full!.phone).toBe('523311270372');
   const blanco = getProductById('blanco-5l')!;
   expect(full!.items.find((i) => i.productId === 'blanco-5l')).toMatchObject(priceLine(blanco, 6));
   expect(full!.estimateSubtotal).toBe(

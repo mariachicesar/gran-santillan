@@ -7,7 +7,7 @@ const base = {
   locale: 'es' as const,
   status: 'nuevo' as const,
   customerName: 'Ana',
-  phone: '523741023424',
+  phone: '523311270372',
   city: 'Tequila',
   state: 'Jalisco',
   postalCode: '46400',

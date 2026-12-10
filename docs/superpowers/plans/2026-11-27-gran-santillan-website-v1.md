@@ -22,7 +22,7 @@
 - Tagline (exact): ES "Hecho por familia. Aprobado por mariachi." / EN "Made by family. Approved by mariachi."
 - Responsible-consumption legend (exact, both locales show the Spanish legal text): "El abuso en el consumo de este producto es nocivo para la salud." — in footer and on product, order and fiestas pages.
 - Only products with `legalCategory: 'tequila'` may be called "tequila" in copy, metadata or JSON-LD; brand-level copy says "destilados de agave de Tequila, Jalisco".
-- WhatsApp number: `523741023424`. Address: Morelos #52, Tequila, Jalisco, 46400.
+- WhatsApp number: `523311270372`. Address: Morelos #52, Tequila, Jalisco, 46400.
 - Age gate: legal age 18; cookie `gs_age_ok=1`, 365 days.
 - Bank details (env `BANK_NAME`, `BANK_CLABE`, `BANK_BENEFICIARY`) appear only on an order status page with status ≥ `cotizado` and in the quote email — never on public pages.
 - Receipt uploads: `image/jpeg, image/png, image/webp, image/heic, application/pdf`, ≤ 10 MB, stored in Vercel Blob with private access.
@@ -34,7 +34,7 @@
 ## Review Focus
 
 1. **Double-tap on "Enviar pedido" over slow mobile data** → exactly one order is created (client idempotency key). Test in Task 6.
-2. **Mexican phone typed any way** ("374 102 3424", "+52 1 374 102 3424", "(374)102-3424") → normalized to `523741023424`; garbage → validation error, not a broken wa.me link. Test in Task 2.
+2. **Mexican phone typed any way** ("33 1127 0372", "+52 1 33 1127 0372", "(33)1127-0372") → normalized to `523311270372`; garbage → validation error, not a broken wa.me link. Test in Task 2.
 3. **Guessed or malformed status-page token** → 404 with no order data; bank details hidden while status is `nuevo`. Test in Task 9.
 4. **iPhone receipt (HEIC) or a 12 MB PDF** → HEIC accepted; oversize rejected with a clear localized message, order status unchanged. Test in Task 9.
 5. **Owner quotes with no items or a 0 total, or tries `nuevo → enviado`** → rejected with a message; no event logged. Test in Task 6.
@@ -138,7 +138,7 @@ test('tagline is exact', () => {
   - `priceLine(p: Product, qty: number): PricedLine`; `estimateOrder(lines: { productId: string; qty: number }[]): { lines: PricedLine[]; subtotal: number }` — throws `Error('UNKNOWN_PRODUCT')` / `Error('INVALID_QTY')`
   - `ML_PER_GUEST_PER_HOUR = 60`; `suggestForParty(i: { guests: number; hours: number }): { liters: number; garrafas5L: number }`
   - `formatMXN(centavos: number, locale: 'es' | 'en'): string`
-  - `WHATSAPP_NUMBER = '523741023424'`; `whatsappUrl(text: string): string`; `normalizeMxPhone(input: string): string | null` (returns `52` + 10 digits)
+  - `WHATSAPP_NUMBER = '523311270372'`; `whatsappUrl(text: string): string`; `normalizeMxPhone(input: string): string | null` (returns `52` + 10 digits)
 
 - [ ] **Step 1: Write failing tests:**
 
@@ -153,10 +153,10 @@ expect(() => estimateOrder([{ productId: p.id, qty: 0 }])).toThrow('INVALID_QTY'
 expect(suggestForParty({ guests: 100, hours: 5 })).toEqual({ liters: 30, garrafas5L: 6 });
 expect(suggestForParty({ guests: 10, hours: 1 })).toEqual({ liters: 0.6, garrafas5L: 1 });
 // whatsapp (Review Focus 2)
-for (const s of ['374 102 3424', '+52 1 374 102 3424', '(374)102-3424', '523741023424'])
-  expect(normalizeMxPhone(s)).toBe('523741023424');
+for (const s of ['33 1127 0372', '+52 1 33 1127 0372', '(33)1127-0372', '523311270372'])
+  expect(normalizeMxPhone(s)).toBe('523311270372');
 expect(normalizeMxPhone('12345')).toBeNull();
-expect(whatsappUrl('Hola GS-1042')).toBe('https://wa.me/523741023424?text=Hola%20GS-1042');
+expect(whatsappUrl('Hola GS-1042')).toBe('https://wa.me/523311270372?text=Hola%20GS-1042');
 // money
 expect(formatMXN(123450, 'es')).toBe('$1,234.50 MXN');
 // catalog
@@ -182,7 +182,7 @@ test('slugs unique, wholesaleMinQty >= 2, priceWholesale <= priceRetail', ...)
 - Consumes: `whatsappUrl` (Task 2), tokens/messages (Task 1)
 - Produces: `<Logo size?: number />` (SVG: gold ring `#C9A24A` with braided texture, cream-gold face, navy `#1F2A5C` "GS" in a script font path), `<Wordmark />`; `AgeGate` client component reading/writing cookie `gs_age_ok`.
 
-- [ ] **Step 1: Write failing e2e** `e2e/shell.spec.ts`: fresh context on `/es` shows dialog with "¿Eres mayor de 18 años?"; clicking "Sí" hides it and sets cookie `gs_age_ok=1`; reload → no dialog; "No" shows a polite exit message and keeps content hidden. Locale toggle on `/es/productos` goes to `/en/productos`. Footer contains the exact legend and "Morelos #52". WhatsApp FAB href starts with `https://wa.me/523741023424`. At 375 px width there is no horizontal scroll (`document.documentElement.scrollWidth <= 375`).
+- [ ] **Step 1: Write failing e2e** `e2e/shell.spec.ts`: fresh context on `/es` shows dialog with "¿Eres mayor de 18 años?"; clicking "Sí" hides it and sets cookie `gs_age_ok=1`; reload → no dialog; "No" shows a polite exit message and keeps content hidden. Locale toggle on `/es/productos` goes to `/en/productos`. Footer contains the exact legend and "Morelos #52". WhatsApp FAB href starts with `https://wa.me/523311270372`. At 375 px width there is no horizontal scroll (`document.documentElement.scrollWidth <= 375`).
 - [ ] **Step 2:** Run → FAIL.
 - [ ] **Step 3:** Implement. Header: Logo + wordmark, nav (Historia, Productos, Fiestas, Mayoreo, Distribuidores, Contacto), LocaleToggle (keeps current path), WhatsApp link; mobile hamburger. Footer: address, phone, Facebook link, legal links, legend. Visual reference: `.superpowers/brainstorm/*/content/brand-directions.html` option A.
 - [ ] **Step 4:** Run → PASS.
@@ -304,7 +304,7 @@ test('slugs unique, wholesaleMinQty >= 2, priceWholesale <= priceRetail', ...)
   - Products with availability `agotado` render "Agotado — pregúntanos por WhatsApp" and can't be added.
 
 - [ ] **Step 1: Write failing unit test** for `isRateLimited`: 4 orders → false, 5 → true, an order 61 minutes old doesn't count.
-- [ ] **Step 2: Write failing e2e** `e2e/order.spec.ts` (uses the PGlite socket DB and `EMAIL_TRANSPORT=memory` from Task 5's global setup): add 6 of a product → line shows mayoreo price; Fiestas with 100 guests × 5 h suggests 6 garrafas and "Agregar al pedido" adds them; switch to `/en/pedido` → cart preserved; submit with phone `374 102 3424` → lands on success view with order number and a "Continuar en WhatsApp" link whose `text` contains the number; double-clicking submit creates one order (the client generates the idempotency key once per form mount); empty name → localized error; legend visible on `/pedido` and `/fiestas`.
+- [ ] **Step 2: Write failing e2e** `e2e/order.spec.ts` (uses the PGlite socket DB and `EMAIL_TRANSPORT=memory` from Task 5's global setup): add 6 of a product → line shows mayoreo price; Fiestas with 100 guests × 5 h suggests 6 garrafas and "Agregar al pedido" adds them; switch to `/en/pedido` → cart preserved; submit with phone `33 1127 0372` → lands on success view with order number and a "Continuar en WhatsApp" link whose `text` contains the number; double-clicking submit creates one order (the client generates the idempotency key once per form mount); empty name → localized error; legend visible on `/pedido` and `/fiestas`.
 - [ ] **Step 3:** Run → FAIL. Implement. Success view auto-opens WhatsApp on mobile only after a user tap (no popup blocking).
 - [ ] **Step 4:** Run → PASS.
 - [ ] **Step 5: Commit** `feat: order builder, party calculator, order submission`.
@@ -381,7 +381,7 @@ test('slugs unique, wholesaleMinQty >= 2, priceWholesale <= priceRetail', ...)
 
 **Interfaces:**
 - Produces:
-  - `organizationJsonLd()`, `localBusinessJsonLd()` (address, phone `+52 374 102 3424`, geo Tequila), `productJsonLd(p: Product, locale)` — `category` from `legalCategory`, never "Tequila" unless `legalCategory === 'tequila'`.
+  - `organizationJsonLd()`, `localBusinessJsonLd()` (address, phone `+52 33 1127 0372`, geo Tequila), `productJsonLd(p: Product, locale)` — `category` from `legalCategory`, never "Tequila" unless `legalCategory === 'tequila'`.
   - `type AnalyticsEvent = 'age_gate_pass' | 'party_calc_used' | 'order_started' | 'order_submitted' | 'whatsapp_click' | 'lead_submitted' | 'receipt_uploaded' | 'locale_switch'`; `track(e: AnalyticsEvent, props?: Record<string, string | number>)` — sends to Vercel Analytics always and to GA4/Pixel only when consent cookie `gs_consent=all`.
   - `npm i @vercel/analytics`.
 

@@ -11,7 +11,7 @@ const order = (over: Partial<NotifyOrder> = {}): NotifyOrder => ({
   token: 'tok_abcdefghijklmnopqrstuvwxyz0123',
   locale: 'en',
   customerName: 'Ana',
-  phone: '523741023424',
+  phone: '523311270372',
   email: 'ana@example.com',
   city: 'Guadalajara',
   state: 'Jalisco',
@@ -65,7 +65,7 @@ test('owner gets a Spanish new-order email at every owner address', async () => 
   expect(t.sent[0].to).toEqual(['a@gs.mx', 'b@gs.mx']);
   expect(t.sent[0].subject).toBe('Nuevo pedido GS-1001');
   expect(t.sent[0].html).toContain('Ana');
-  expect(t.sent[0].html).toContain('523741023424');
+  expect(t.sent[0].html).toContain('523311270372');
 });
 
 test('owner gets lead notifications', async () => {

@@ -2,7 +2,7 @@ export const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localh
 
 export const BUSINESS = {
   name: 'El Gran Santillán',
-  phone: '+52 374 102 3424',
+  phone: '+52 33 1127 0372',
   street: 'Morelos 52',
   city: 'Tequila',
   region: 'Jalisco',

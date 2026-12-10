@@ -20,7 +20,7 @@ test('English distributor form submits and thanks in English', async ({ page }) 
   await page.getByLabel('Expected monthly volume').fill('40 jugs');
   await page.getByRole('button', { name: 'Send' }).click();
   await expect(page.getByText('Thank you, Jordan')).toBeVisible();
-  await expect(page.getByRole('link', { name: /WhatsApp/ }).first()).toHaveAttribute('href', /wa\.me\/523741023424/);
+  await expect(page.getByRole('link', { name: /WhatsApp/ }).first()).toHaveAttribute('href', /wa\.me\/523311270372/);
   const rows = await query<{ kind: string; status: string; locale: string }>(
     "select kind, status, locale from leads where name = 'Jordan Lee'",
   );

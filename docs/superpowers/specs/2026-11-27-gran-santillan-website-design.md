@@ -4,7 +4,7 @@ Date: 2026-11-27 · Status: draft for approval
 
 ## 1. Intent — why this exists
 
-El Gran Santillán is a family-owned maker of agave spirits (tequila-style destilados, licores, cremas) at Morelos #52, Tequila, Jalisco. It is run by brothers from Tequila city; they grow and distill agave, and **one brother is a working mariachi who plays all over Tequila**. Today they sell almost entirely through Facebook (≈970 followers) and WhatsApp (+52 374 102 3424): a customer messages, the owner sends a quote, the customer pays by bank transfer (SPEI), the owner ships anywhere in Mexico.
+El Gran Santillán is a family-owned maker of agave spirits (tequila-style destilados, licores, cremas) at Morelos #52, Tequila, Jalisco. It is run by brothers from Tequila city; they grow and distill agave, and **one brother is a working mariachi who plays all over Tequila**. Today they sell almost entirely through Facebook (≈970 followers) and WhatsApp (+52 33 1127 0372): a customer messages, the owner sends a quote, the customer pays by bank transfer (SPEI), the owner ships anywhere in Mexico.
 
 They want to compete for attention with the big tequila brands. The order of work is: **1) build the brand → 2) SEO, marketing, content → 3) analytics-driven decisions.** This document covers v1: the brand website plus a professional, partly automated ordering and lead flow, with the analytics plumbing in place from day one.
 
@@ -123,7 +123,7 @@ No online card payment. The site makes the existing WhatsApp + SPEI process prof
 - **Database:** Postgres on Neon free tier (via Vercel Marketplace), Drizzle ORM. Tables: `orders`, `order_items`, `order_events`, `leads`, `admin_users`.
 - **File uploads:** receipts in Vercel Blob (private access); only the order's token holder and admins can view.
 - **Email:** Resend, with React Email templates in es/en (order received, quote ready + payment instructions, receipt received, paid, shipped). Owner notifications in Spanish.
-- **WhatsApp:** free `https://wa.me/523741023424?text=...` links with pre-filled messages. No API.
+- **WhatsApp:** free `https://wa.me/523311270372?text=...` links with pre-filled messages. No API.
 - **Admin:** `/admin`, email + password login for 2–3 owner accounts, mobile-first (owners will use phones): order list with filters, order detail with status buttons, final-price entry, receipt viewer, leads list.
 - **Hosting:** Vercel. Domain to be decided (see open items).
 - **Abuse protection:** server-side validation (Zod), rate limiting / bot protection on public forms, upload type & size limits (images/PDF, ≤10 MB).
