@@ -49,8 +49,8 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           </div>
           <div className="relative aspect-[3/2] overflow-hidden rounded-lg border border-oro/30 shadow-2xl shadow-black/60">
             <Image
-              src="/brand/banner.jpeg"
-              alt="El Gran Santillán"
+              src="/brand/hero.jpg"
+              alt={t('heroAlt')}
               fill
               priority
               sizes="(min-width: 768px) 50vw, 100vw"

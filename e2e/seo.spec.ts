@@ -54,5 +54,6 @@ test('consent banner: "Solo necesarias" stores the choice and loads no GA', asyn
 
 test('open graph image is set', async ({ page }) => {
   await page.goto('/es');
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /.+/);
+  await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute('content', /\/brand\/hero\.jpg$/);
+  await expect(page.getByRole('img', { name: /Reposado, Rosado y Añejo/ })).toBeVisible();
 });

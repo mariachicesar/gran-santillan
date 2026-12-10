@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
       siteName: 'El Gran Santillán',
       type: 'website',
       locale: locale === 'es' ? 'es_MX' : 'en_US',
-      images: [{ url: '/brand/banner.jpeg', width: 960, height: 640, alt: 'El Gran Santillán' }],
+      images: [{ url: '/brand/hero.jpg', width: 1800, height: 1200, alt: t('heroAlt') }],
     },
   };
 }

@@ -42,7 +42,7 @@ export function localBusinessJsonLd() {
     '@type': 'LocalBusiness',
     name: BUSINESS.name,
     url: siteUrl(),
-    image: `${siteUrl()}/brand/banner.jpeg`,
+    image: `${siteUrl()}/brand/hero.jpg`,
     telephone: BUSINESS.phone,
     address: {
       '@type': 'PostalAddress',
