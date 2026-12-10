@@ -26,6 +26,9 @@ const env = {
   BANK_NAME: 'BBVA',
   BANK_CLABE: '012345678901234567',
   BANK_BENEFICIARY: 'El Gran Santillán',
+  // `next start` also loads .env.local, which after `vercel env pull` holds the production Blob token.
+  // An empty value here wins over it, so receipts stay in the local .receipts/ folder.
+  BLOB_READ_WRITE_TOKEN: '',
 };
 const next = spawn(process.execPath, [path.resolve('node_modules/next/dist/bin/next'), 'start', '-p', APP_PORT], {
   env,

@@ -9,6 +9,9 @@ import { getOrderById } from '@/lib/orders/service';
 import { getBankDetails, statusUrl } from '@/lib/email/notify';
 import { getProductById, getProducts } from '@/lib/catalog/products';
 import { formatMXN } from '@/lib/money';
+import { minOrderQty, priceLine } from '@/lib/pricing';
+import { getDistributorPrices } from '@/lib/catalog/distributor-prices';
+import type { Product } from '@/lib/catalog/types';
 import { whatsappUrl } from '@/lib/whatsapp';
 import { STATUS_LABEL } from '../../labels';
 import { QuoteEditor } from './QuoteEditor';
@@ -55,7 +58,13 @@ async function OrderDetail({ params }: { params: PageProps<'/admin/pedidos/[id]'
   const events = await db.select().from(orderEvents).where(eq(orderEvents.orderId, o.id)).orderBy(asc(orderEvents.createdAt));
   const fmtDate = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Mexico_City' });
   const canQuote = o.status === 'nuevo' || o.status === 'cotizado' || o.status === 'comprobante_recibido';
-  const catalog = getProducts().map((p) => ({ id: p.id, label: `${p.name.es} · ${p.presentation.es}`, price: p.priceRetail }));
+  // Products on the order that are now hidden still need a label in the editor.
+  const onOrder = o.items.map((i) => getProductById(i.productId)).filter((p) => p?.hidden) as Product[];
+  const catalog = [...getProducts(), ...new Set(onOrder)].map((p) => {
+    const min = minOrderQty(p);
+    // Default unit price for a line the admin adds: whatever the public site would charge at its minimum.
+    return { id: p.id, label: `${p.name.es} · ${p.presentation.es}`, price: min !== null ? priceLine(p, min).unitPrice : 0 };
+  });
 
   return (
     <main className="flex flex-col gap-6">
@@ -98,6 +107,7 @@ async function OrderDetail({ params }: { params: PageProps<'/admin/pedidos/[id]'
           <QuoteEditor
             orderId={o.id}
             catalog={catalog}
+            distributorPrices={getDistributorPrices()}
             initialItems={o.items.map((i) => ({ productId: i.productId, qty: i.qty, unitPrice: i.unitPrice }))}
             initialShipping={o.shippingCentavos ?? 0}
             submitLabel={o.status === 'nuevo' ? 'Enviar cotización' : 'Actualizar cotización'}

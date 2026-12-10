@@ -11,16 +11,16 @@ const order = (over: Partial<NotifyOrder> = {}): NotifyOrder => ({
   token: 'tok_abcdefghijklmnopqrstuvwxyz0123',
   locale: 'en',
   customerName: 'Ana',
-  phone: '523741023424',
+  phone: '523311270372',
   email: 'ana@example.com',
   city: 'Guadalajara',
   state: 'Jalisco',
-  estimateSubtotal: 468000,
+  estimateSubtotal: 210000,
   shippingCentavos: 25000,
-  totalCentavos: 493000,
+  totalCentavos: 235000,
   carrier: null,
   trackingNumber: null,
-  items: [{ productId: 'blanco-5l', qty: 6, unitPrice: 78000, lineTotal: 468000 }],
+  items: [{ productId: 'blanco-5l', qty: 6, unitPrice: 35000, lineTotal: 210000 }],
   ...over,
 });
 const bank = { bankName: 'BBVA', clabe: '012345678901234567', beneficiary: 'El Gran Santillán' };
@@ -34,7 +34,7 @@ test('quote email in English carries amount, CLABE, reference and status link', 
   expect(m.subject).toMatch(/quote/i);
   expect(m.subject).toContain('GS-1001');
   expect(m.html).toContain('012345678901234567');
-  expect(m.html).toContain('$4,930.00 MXN');
+  expect(m.html).toContain('$2,350.00 MXN');
   expect(m.html).toContain('GS-1001');
   expect(m.html).toContain('https://gs.example/en/pedido/tok_abcdefghijklmnopqrstuvwxyz0123');
 });
@@ -65,7 +65,7 @@ test('owner gets a Spanish new-order email at every owner address', async () => 
   expect(t.sent[0].to).toEqual(['a@gs.mx', 'b@gs.mx']);
   expect(t.sent[0].subject).toBe('Nuevo pedido GS-1001');
   expect(t.sent[0].html).toContain('Ana');
-  expect(t.sent[0].html).toContain('523741023424');
+  expect(t.sent[0].html).toContain('523311270372');
 });
 
 test('owner gets lead notifications', async () => {

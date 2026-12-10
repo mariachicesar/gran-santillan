@@ -54,7 +54,7 @@ export const statusUrl = (o: Pick<NotifyOrder, 'locale' | 'token'>) => `${siteUr
 
 const T = {
   es: {
-    footer: 'El Gran Santillán · Morelos #52, Tequila, Jalisco · WhatsApp +52 374 102 3424',
+    footer: 'El Gran Santillán · Morelos #52, Tequila, Jalisco · WhatsApp +52 33 1127 0372',
     view: 'Ver mi pedido',
     whatsapp: 'Escríbenos por WhatsApp',
     receivedSubject: (n: string) => `Recibimos tu pedido ${n}`,
@@ -83,7 +83,7 @@ const T = {
     tracking: 'Guía',
   },
   en: {
-    footer: 'El Gran Santillán · Morelos #52, Tequila, Jalisco · WhatsApp +52 374 102 3424',
+    footer: 'El Gran Santillán · Morelos #52, Tequila, Jalisco · WhatsApp +52 33 1127 0372',
     view: 'View my order',
     whatsapp: 'Message us on WhatsApp',
     receivedSubject: (n: string) => `We received your order ${n}`,

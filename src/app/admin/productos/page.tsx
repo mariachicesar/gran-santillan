@@ -34,13 +34,20 @@ async function ProductsList() {
   return (
     <ul className="mt-6 flex flex-col gap-3">
       {getProducts().map((p) => {
-        const label = `Estado de ${p.name.es}`;
+        // Names repeat across presentations (Blanco bottle and garrafa), so the label carries both.
+        const label = `Estado de ${p.name.es} · ${p.presentation.es}`;
+        const price =
+          p.priceRetail !== null
+            ? formatMXN(p.priceRetail, 'es')
+            : p.wholesale
+              ? `${formatMXN(p.wholesale.unitPrice, 'es')} c/u · mínimo ${p.wholesale.minQty}`
+              : 'Precio por confirmar';
         return (
           <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-oro/25 p-4">
             <span>
               <span className="block font-semibold">{p.name.es}</span>
               <span className="text-xs text-crema/60">
-                {p.presentation.es} · {formatMXN(p.priceRetail, 'es')}
+                {p.presentation.es} · {price}
               </span>
             </span>
             <SelectSaver

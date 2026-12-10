@@ -1,9 +1,9 @@
 import { normalizeMxPhone, whatsappUrl } from '@/lib/whatsapp';
 import { formatMXN } from '@/lib/money';
 
-test.each(['374 102 3424', '+52 1 374 102 3424', '(374)102-3424', '523741023424', '+52 374-102-3424'])(
+test.each(['33 1127 0372', '+52 1 33 1127 0372', '(33)1127-0372', '523311270372', '+52 33-1127-0372'])(
   'normalizes %s',
-  (s) => expect(normalizeMxPhone(s)).toBe('523741023424'),
+  (s) => expect(normalizeMxPhone(s)).toBe('523311270372'),
 );
 
 test.each(['12345', '', 'abc', '1 555 123 4567 999'])('rejects %s', (s) => {
@@ -11,7 +11,7 @@ test.each(['12345', '', 'abc', '1 555 123 4567 999'])('rejects %s', (s) => {
 });
 
 test('whatsappUrl encodes the prefilled text', () => {
-  expect(whatsappUrl('Hola GS-1042')).toBe('https://wa.me/523741023424?text=Hola%20GS-1042');
+  expect(whatsappUrl('Hola GS-1042')).toBe('https://wa.me/523311270372?text=Hola%20GS-1042');
 });
 
 test('whatsappUrl can target another number', () => {

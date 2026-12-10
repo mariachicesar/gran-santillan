@@ -7,8 +7,10 @@ import { useCart } from '@/components/order/cart-store';
 import { useAvailability } from '@/components/order/useAvailability';
 import { track } from '@/lib/analytics/events';
 
-export function AddToOrderButton({ productId, defaultQty = 1 }: { productId: string; defaultQty?: number }) {
+/** `minQty`: products sold only by the case (no single-piece price) can't be added below it. */
+export function AddToOrderButton({ productId, minQty = 1, defaultQty = minQty }: { productId: string; minQty?: number; defaultQty?: number }) {
   const t = useTranslations('cart');
+  const tp = useTranslations('products');
   const cart = useCart();
   const unavailable = useAvailability()[productId];
   const [qty, setQty] = useState(String(defaultQty));
@@ -23,7 +25,7 @@ export function AddToOrderButton({ productId, defaultQty = 1 }: { productId: str
     );
   }
 
-  const n = Math.max(1, Math.floor(Number(qty) || 1));
+  const n = Math.max(minQty, Math.floor(Number(qty) || minQty));
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-end gap-3">
@@ -33,7 +35,7 @@ export function AddToOrderButton({ productId, defaultQty = 1 }: { productId: str
             id={id}
             type="number"
             inputMode="numeric"
-            min={1}
+            min={minQty}
             max={999}
             value={qty}
             onChange={(e) => {
@@ -55,6 +57,7 @@ export function AddToOrderButton({ productId, defaultQty = 1 }: { productId: str
           {t('add')}
         </button>
       </div>
+      {minQty > 1 ? <p className="text-xs text-crema/60">{tp('minQty', { qty: minQty })}</p> : null}
       {added ? (
         <p role="status" className="text-sm text-agave brightness-150">
           {t('added')} ·{' '}

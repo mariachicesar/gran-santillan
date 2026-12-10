@@ -24,11 +24,11 @@ export async function seedOrder(
     locale: 'es',
     status: 'nuevo',
     customer_name: 'Cliente Semilla',
-    phone: '523741023424',
+    phone: '523311270372',
     city: 'Guadalajara',
     state: 'Jalisco',
     postal_code: '44100',
-    estimate_subtotal: 468000,
+    estimate_subtotal: 210000,
     ip_hash: 'seed',
     ...over,
   };
@@ -38,7 +38,7 @@ export async function seedOrder(
     Object.values(row),
   );
   await query(
-    `insert into order_items (order_id, product_id, qty, tier, unit_price, line_total) values ($1, 'blanco-5l', 6, 'mayoreo', 78000, 468000)`,
+    `insert into order_items (order_id, product_id, qty, tier, unit_price, line_total) values ($1, 'blanco-5l', 6, 'mayoreo', 35000, 210000)`,
     [o.id],
   );
   return o;

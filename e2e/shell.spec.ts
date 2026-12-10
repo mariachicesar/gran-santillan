@@ -46,7 +46,7 @@ test.describe('shell', () => {
   test('floating WhatsApp button points at the store number', async ({ page }) => {
     await page.goto('/es');
     const fab = page.getByTestId('whatsapp-fab');
-    await expect(fab).toHaveAttribute('href', /^https:\/\/wa\.me\/523741023424/);
+    await expect(fab).toHaveAttribute('href', /^https:\/\/wa\.me\/523311270372/);
   });
 
   test('no horizontal scroll on a phone', async ({ browser, baseURL }) => {

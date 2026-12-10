@@ -36,7 +36,7 @@ export const privacy: Record<Locale, LegalSection[]> = {
     {
       heading: 'Derechos ARCO',
       body: [
-        `Puedes acceder, rectificar, cancelar u oponerte al uso de tus datos, así como revocar tu consentimiento, escribiendo a ${CONTACT_EMAIL} o por WhatsApp al +52 374 102 3424. Responderemos en un plazo máximo de 20 días hábiles.`,
+        `Puedes acceder, rectificar, cancelar u oponerte al uso de tus datos, así como revocar tu consentimiento, escribiendo a ${CONTACT_EMAIL} o por WhatsApp al +52 33 1127 0372. Responderemos en un plazo máximo de 20 días hábiles.`,
       ],
     },
     {
@@ -80,7 +80,7 @@ export const privacy: Record<Locale, LegalSection[]> = {
     {
       heading: 'Your rights (ARCO)',
       body: [
-        `You may access, correct, delete or object to the use of your data, or withdraw consent, by writing to ${CONTACT_EMAIL} or on WhatsApp at +52 374 102 3424. We reply within 20 business days.`,
+        `You may access, correct, delete or object to the use of your data, or withdraw consent, by writing to ${CONTACT_EMAIL} or on WhatsApp at +52 33 1127 0372. We reply within 20 business days.`,
       ],
     },
     {
